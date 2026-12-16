@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Шпаргалки · Календарь заботы</title>
+<style>
+:root{
+  --night:#1b1738; --plum:#4a1d52; --rasp:#E10054; --rasp2:#ff3d82; --gold:#F3C969; --gold2:#e0a93a;
+  --cream:#FFF8F2; --blush:#FDF0F3; --lav:#EFEAFC; --ink:#241224; --muted:#6d5d66; --line:#eadde4;
+  --sans:"Manrope","Montserrat",-apple-system,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.55}
+.wrap{max-width:520px;margin:0 auto;background:var(--cream);min-height:100vh;box-shadow:0 0 60px rgba(40,10,40,.08)}
+/* шапка */
+.top{position:relative;padding:calc(28px + env(safe-area-inset-top)) 22px 22px;color:#fff;background:linear-gradient(165deg,var(--night) 0%,#2a1f4e 55%,var(--plum) 100%);overflow:hidden}
+.top::before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(225,0,84,.55),transparent 65%)}
+.brand{position:relative;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#d9d3f0;display:flex;gap:8px;align-items:center}
+.brand i{width:4px;height:4px;border-radius:50%;background:var(--gold)}
+.brand b{color:#fff}
+.num{position:relative;display:inline-block;margin:18px 0 4px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.top h1{position:relative;margin:0 0 10px;font-size:30px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.top h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--gold)}
+.promise{position:relative;margin:0;font-size:15.5px;color:#e5e0f6}
+.meta{position:relative;display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{font-size:12px;font-weight:700;padding:6px 11px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}
+/* вкладки */
+.tabs{display:flex;gap:8px;padding:14px 16px;position:sticky;top:0;z-index:10;background:rgba(255,248,242,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:0 0 auto;text-decoration:none;font-size:13px;font-weight:700;padding:8px 14px;border-radius:99px;color:var(--muted);background:#fff;border:1px solid var(--line)}
+.tabs a.on{color:#fff;background:var(--rasp);border-color:var(--rasp);box-shadow:0 6px 16px rgba(225,0,84,.28)}
+/* содержимое */
+.sh{display:none}
+.sh.on{display:block}
+.body{padding:22px 20px 8px}
+h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--rasp);margin:26px 0 10px;font-weight:800}
+h2:first-child{margin-top:0}
+p{margin:0 0 12px;font-size:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 16px 6px;box-shadow:0 8px 24px rgba(80,20,60,.05)}
+ul.need{list-style:none;padding:0;margin:0}
+ul.need li{position:relative;padding:0 0 10px 26px;font-size:15.5px}
+ul.need li::before{content:"";position:absolute;left:2px;top:7px;width:9px;height:9px;border-radius:50%;background:linear-gradient(180deg,#ffe29a,var(--gold2))}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:0}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 18px 50px;font-size:15.5px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:34px;height:34px;border-radius:50%;background:linear-gradient(180deg,#ff4d92,var(--rasp));color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(225,0,84,.3)}
+ol.steps li b{display:block;font-size:16.5px;margin-bottom:2px}
+ol.steps li span{color:var(--muted);font-size:14.5px;display:block;margin-top:3px}
+.warn{background:var(--blush);border-left:4px solid var(--rasp);border-radius:12px;padding:12px 14px;font-size:15px;margin:0 0 10px}
+.ok{background:var(--lav);border-radius:14px;padding:13px 15px;font-size:15.5px}
+/* ритуал и средства */
+.ritual{margin-top:26px;border-radius:22px;padding:20px 16px 8px;background:linear-gradient(165deg,var(--night),#2a1f4e 60%,var(--plum));color:#fff}
+.ritual h2{color:var(--gold);margin-top:0}
+.prod{display:flex;gap:14px;align-items:flex-start;padding:0 0 18px}
+.prod img{flex:0 0 96px;width:96px;height:96px;object-fit:cover;border-radius:16px;background:#fff}
+.prod b{display:block;font-size:17px;margin-bottom:3px;color:var(--gold)}
+.prod p{font-size:14.5px;margin:0;color:#e5e0f6;line-height:1.5}
+.cta{margin:18px 0 6px;padding:16px;border-radius:18px;background:#fff;border:1px solid var(--line);text-align:center}
+.cta p{font-size:15.5px;margin:0 0 12px}
+.btn{display:inline-block;text-decoration:none;font-weight:800;font-size:16px;padding:14px 22px;border-radius:16px;color:#fff;background:linear-gradient(180deg,#ff4d92,var(--rasp));box-shadow:0 10px 24px rgba(225,0,84,.35)}
+.note{margin:18px 20px 0;font-size:12.5px;color:var(--muted)}
+.draft{margin:0;padding:10px 20px;font-size:12.5px;background:#fff3cf;color:#6a4b00;text-align:center;border-bottom:1px solid #f0dc9c}
+.nav{display:flex;gap:10px;padding:18px 20px 36px}
+.nav a{flex:1;text-align:center;text-decoration:none;font-weight:800;font-size:14px;padding:13px;border-radius:14px;background:#fff;color:var(--ink);border:1px solid var(--line)}
+@media (min-width:560px){body{background:#efe6ea}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="draft">Черновик на утверждение: техника самомассажа ждёт проверки Саши.</p>
+
+<nav class="tabs" id="tabs">
+  <a href="#a" data-t="a">1 · Лицо и шея</a>
+  <a href="#b" data-t="b">2 · Вечер для себя</a>
+  <a href="#c" data-t="c">3 · Макияж за 10 минут</a>
+</nav>
+
+<!-- ============ ШПАРГАЛКА 1 ============ -->
+<article class="sh" id="sh-a">
+<header class="top">
+  <div class="brand"><b>Oil Massage</b><i></i><b>FABERLIC</b><i></i>Календарь заботы</div>
+  <span class="num">Шпаргалка 1</span>
+  <h1>Расслабить лицо и&nbsp;шею <em>за&nbsp;7&nbsp;минут</em></h1>
+  <p class="promise">Челюсть станет мягче, плечи опустятся, лицо будет выглядеть спокойнее.</p>
+  <div class="meta"><span class="chip">7 минут</span><span class="chip">Сидя дома</span><span class="chip">Без инструментов</span></div>
+</header>
+<div class="body">
+  <h2>Зачем это нужно</h2>
+  <p>К вечеру мы незаметно сжимаем челюсть и поднимаем плечи. Лицо выглядит уставшим, голова тяжелеет. Спокойный самомассаж снимает это напряжение, пока оно не накопилось.</p>
+
+  <h2>Что понадобится</h2>
+  <div class="card"><ul class="need">
+    <li>Чистые руки и 7 минут</li>
+    <li>Зеркало и тёплый свет</li>
+    <li>Немного крема, чтобы руки скользили, а кожа не тянулась</li>
+    <li>Стул со спинкой</li>
+  </ul></div>
+
+  <h2>Как делать</h2>
+  <ol class="steps">
+    <li><b>Сядьте и опустите плечи</b>Умойтесь, нанесите немного крема на лицо и шею. <span>Плечи вниз и назад: так шея не будет сжиматься во время массажа.</span></li>
+    <li><b>Ладони на щёки</b>Мягко проведите от центра лица к вискам, 5 раз. <span>Давление лёгкое, как будто гладите.</span></li>
+    <li><b>Линия челюсти</b>Подушечками пальцев сделайте маленькие круги от подбородка к ушам, по 5 раз с каждой стороны. <span>Здесь копится больше всего напряжения.</span></li>
+    <li><b>Виски</b>10 медленных кругов по часовой стрелке. <span>Дышите ровно, не задерживайте дыхание.</span></li>
+    <li><b>Лоб</b>Положите ладонь на лоб, слегка потяните кожу к вискам, подержите 3 секунды и отпустите. Повторите 5 раз.</li>
+    <li><b>Шея</b>Проведите ладонями от ключиц вверх к подбородку, 5 раз. <span>Переднюю часть шеи по центру не давите.</span></li>
+    <li><b>Выдох</b>Глубоко вдохните, на выдохе уроните плечи. Посидите минуту.</li>
+  </ol>
+
+  <h2>Частые ошибки</h2>
+  <div class="warn">Сильно давить, растирать сухую кожу, торопиться. Движения должны быть медленными.</div>
+
+  <h2>Как понять, что получилось</h2>
+  <div class="ok">Челюсть стала мягче, плечи опустились, дыхание глубже, а лицо выглядит спокойнее.</div>
+
+  <div class="ritual">
+    <h2>Для вашего вечернего ритуала</h2>
+    <div class="prod"><img src="assets/shpargalki/syvorotka.jpg" alt="Сыворотка PDRN">
+      <div><b>Сыворотка PDRN</b><p>Лёгкая текстура, которая быстро впитывается. После самомассажа кожа не остаётся липкой, и можно сразу готовиться ко сну. Увлажняет, делает кожу заметно более гладкой и подходит для ежедневного ухода. В основе призматический PDRN, который создаётся биотехнологическим синтезом без компонентов животного происхождения.</p></div></div>
+    <div class="prod"><img src="assets/shpargalki/krem.jpg" alt="Крем PDRN">
+      <div><b>Крем PDRN</b><p>Завершает вечер: после сыворотки кожа получает долгое увлажнение, становится более упругой и плотной на вид. Флакон с дозатором: нажали и взяли ровно столько, сколько нужно. Сначала сыворотка, потом крем.</p></div></div>
+  </div>
+
+  <div class="cta"><p>Хотите подобрать комплексный уход за кожей? Напишите Светлане в Telegram, она подберёт и подскажет, какие средства нужны именно для вашей кожи.</p>
+    <a class="btn" href="https://t.me/svetlana_ustratova?text=Здравствуйте!%20Хочу%20подобрать%20комплексный%20уход%20за%20кожей">Написать Светлане</a></div>
+  <p class="note">Если есть воспаления кожи, повышенная температура или вы беременны, перед массажем лучше проконсультироваться со специалистом.</p>
+  <div class="nav"><a href="#b">Следующая шпаргалка →</a></div>
+</div>
+</article>
+
+<!-- ============ ШПАРГАЛКА 2 ============ -->
+<article class="sh" id="sh-b">
+<header class="top">
+  <div class="brand"><b>Oil Massage</b><i></i><b>FABERLIC</b><i></i>Календарь заботы</div>
+  <span class="num">Шпаргалка 2</span>
+  <h1>Вечер для&nbsp;себя, <em>после которого легче заснуть</em></h1>
+  <p class="promise">Тихий ритуал на 30–40 минут: голова успокоится, кожа получит уход, а засыпать будет проще.</p>
+  <div class="meta"><span class="chip">30–40 минут</span><span class="chip">Дома вечером</span><span class="chip">Без спешки</span></div>
+</header>
+<div class="body">
+  <h2>Зачем это нужно</h2>
+  <p>Перед Новым годом вечера забиты делами, и мы ложимся с включённой головой. Тело засыпает быстрее, когда каждый вечер повторяется одно и то же: оно узнаёт сигнал «день закончился». Ритуал и есть этот сигнал.</p>
+
+  <h2>Что понадобится</h2>
+  <div class="card"><ul class="need">
+    <li>30–40 минут без телефона</li>
+    <li>Приглушённый свет, лучше тёплая лампа</li>
+    <li>Тёплый травяной чай без кофеина</li>
+    <li>Блокнот и ручка</li>
+    <li>Маска для лица (о ней ниже)</li>
+  </ul></div>
+
+  <h2>Как делать</h2>
+  <ol class="steps">
+    <li><b>Уберите телефон</b>За 30 минут до сна положите его в другую комнату. <span>Экран и лента держат мозг в рабочем режиме.</span></li>
+    <li><b>Приглушите свет</b>Оставьте только тёплую лампу или свечу.</li>
+    <li><b>Умойтесь тёплой водой</b>Не горячей, горячая сушит кожу.</li>
+    <li><b>Нанесите маску</b>Следуйте инструкции на упаковке.</li>
+    <li><b>Подышите</b>Пока маска на лице, сядьте или лягте. Вдох на 4 счёта, выдох на 6. Повторите 10 раз. <span>Долгий выдох замедляет пульс и успокаивает.</span></li>
+    <li><b>Запишите три дела на завтра</b>Просто три строки на бумаге. <span>Голова перестанет их «держать», когда они записаны.</span></li>
+    <li><b>Снимите маску и выключите свет</b>Нанесите крем, выпейте чай и ложитесь.</li>
+  </ol>
+
+  <h2>Частые ошибки</h2>
+  <div class="warn">Листать ленту под маской, сидеть при ярком свете, заставлять себя заснуть силой.</div>
+
+  <h2>Как понять, что получилось</h2>
+  <div class="ok">Плечи тяжёлые и тёплые, мысли тише, а засыпание идёт спокойнее, чем обычно.</div>
+
+  <div class="ritual">
+    <h2>Для вашего вечернего ритуала</h2>
+    <div class="prod"><img src="assets/shpargalki/maska.jpg" alt="Маска PDRN">
+      <div><b>Маска для лица PDRN</b><p>Хороша для вечерней паузы. Интенсивно увлажняет, разглаживает кожу, повышает её упругость и делает более плотной и сияющей. Помогает быстро уменьшить видимые признаки усталости и стресса. Уже после первого применения лицо выглядит заметно более свежим и отдохнувшим. Флакон с дозатором-помпой: аккуратно и гигиенично.</p></div></div>
+  </div>
+
+  <div class="cta"><p>Хотите подобрать комплексный уход за кожей? Напишите Светлане в Telegram, она подберёт и подскажет, какие средства нужны именно для вашей кожи.</p>
+    <a class="btn" href="https://t.me/svetlana_ustratova?text=Здравствуйте!%20Хочу%20подобрать%20комплексный%20уход%20за%20кожей">Написать Светлане</a></div>
+  <div class="nav"><a href="#a">← Предыдущая</a><a href="#c">Следующая →</a></div>
+</div>
+</article>
+
+<!-- ============ ШПАРГАЛКА 3 ============ -->
+<article class="sh" id="sh-c">
+<header class="top">
+  <div class="brand"><b>Oil Massage</b><i></i><b>FABERLIC</b><i></i>Календарь заботы</div>
+  <span class="num">Шпаргалка 3</span>
+  <h1>Праздничный макияж <em>за&nbsp;10&nbsp;минут</em></h1>
+  <p class="promise">Свежее лицо, открытый взгляд и блеск на губах: всего три средства и таймер.</p>
+  <div class="meta"><span class="chip">10 минут</span><span class="chip">3 средства</span><span class="chip">Подойдёт всем</span></div>
+</header>
+<div class="body">
+  <h2>Зачем это нужно</h2>
+  <p>Перед праздником времени на макияж обычно нет. Но образ не обязан быть сложным: румянец, ресницы и блеск на губах дают собранный и свежий вид без часа у зеркала.</p>
+
+  <h2>Что понадобится</h2>
+  <div class="card"><ul class="need">
+    <li>10 минут и хороший свет у окна или рядом с лампой</li>
+    <li>Румяна-кушон для губ и щёк</li>
+    <li>Тушь для ресниц</li>
+    <li>Блеск-масло для губ</li>
+  </ul></div>
+
+  <h2>Как делать</h2>
+  <ol class="steps">
+    <li><b>Подготовьте кожу</b>Нанесите крем и подождите 2 минуты, чтобы он впитался. <span>Тогда румяна лягут ровно.</span></li>
+    <li><b>Румяна на щёки</b>Улыбнитесь и коснитесь подушечкой кушона «яблочек» щёк. Растушуйте движением к вискам. <span>Начинайте с малого: слой всегда можно добавить.</span></li>
+    <li><b>Акцент на губы и веки</b>Этим же кушоном слегка тронуть губы и подвижное веко. <span>Так получается цельный мономакияж.</span></li>
+    <li><b>Тушь</b>Прокрасьте ресницы от корней зигзагом вверх. Силиконовая щёточка подкрутит их.</li>
+    <li><b>Второй слой</b>Подождите полминуты и повторите на внешних уголках глаз.</li>
+    <li><b>Блеск-масло на губы</b>Нанесите большим аппликатором. Если красите губы помадой, масло ложится сверху.</li>
+    <li><b>Проверьте при свете</b>Посмотрите в зеркало у окна или лампы. Румянец должен выглядеть как свой собственный.</li>
+  </ol>
+
+  <h2>Частые ошибки</h2>
+  <div class="warn">Слишком много румян сразу, слипшиеся ресницы из-за спешки с тушью и макияж при плохом свете.</div>
+
+  <h2>Как понять, что получилось</h2>
+  <div class="ok">Лицо выглядит свежим и отдохнувшим, взгляд открытый, губы блестят, и вы успели за 10 минут.</div>
+
+  <div class="ritual">
+    <h2>Для вашего праздничного образа</h2>
+    <div class="prod"><img src="assets/shpargalki/rumyana.jpg" alt="Румяна-кушон iSeul">
+      <div><b>Румяна-кушон iSeul</b><p>Румянец в одно касание. Невесомая флюидная текстура легко растушёвывается, финиш пудровый и выглядит естественно. Тончайшее покрытие наслаивается без усилий и держится весь день. Подходит для щёк, губ и век: за секунды получается трендовый мономакияж. Подушечка-аппликатор поможет нанести даже на бегу.</p></div></div>
+    <div class="prod"><img src="assets/shpargalki/tush.jpg" alt="Тушь Hyaluronic Makeup">
+      <div><b>Гиалуроновая тушь Hyaluronic Makeup</b><p>Ресницы заметно гуще и объёмнее, взгляд открытый. Силиконовая щёточка с удлинёнными щетинками приподнимает ресницы и подкручивает от корней. Гиалуроновая кислота и аргановое масло ухаживают за ресницами, а кератин укрепляет их структуру.</p></div></div>
+    <div class="prod"><img src="assets/shpargalki/maslo.jpg" alt="Блеск-масло для губ">
+      <div><b>Блеск-масло для губ с гиалуроновой кислотой</b><p>Лёгкая текстура, которую почти не чувствуешь, при этом глубокое увлажнение и зеркальный блеск. Прозрачный оттенок подойдёт любому макияжу и цветотипу. Нанесите поверх помады или тинта, получится эффект «жидкого стекла».</p></div></div>
+  </div>
+
+  <div class="cta"><p>Хотите подобрать комплексный уход за кожей? Напишите Светлане в Telegram, она подберёт и подскажет, какие средства нужны именно для вашей кожи.</p>
+    <a class="btn" href="https://t.me/svetlana_ustratova?text=Здравствуйте!%20Хочу%20подобрать%20комплексный%20уход%20за%20кожей">Написать Светлане</a></div>
+  <div class="nav"><a href="#b">← Предыдущая</a></div>
+</div>
+</article>
+
+</div>
+<script>
+(function(){
+  var ids=['a','b','c'];
+  function show(){
+    var h=(location.hash||'#a').slice(1); if(ids.indexOf(h)<0) h='a';
+    ids.forEach(function(i){
+      document.getElementById('sh-'+i).classList.toggle('on',i===h);
+      document.querySelector('[data-t="'+i+'"]').classList.toggle('on',i===h);
+    });
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',show); show();
+})();
+</script>
+</body>
+</html>

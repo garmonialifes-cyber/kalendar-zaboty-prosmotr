@@ -52,16 +52,18 @@ ol.steps li span{color:var(--muted);font-size:17px;display:block;margin-top:4px}
 .ok{background:var(--lav);border-radius:14px;padding:15px 17px;font-size:18.5px}
 /* ритуал и средства */
 .device{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;margin:0 0 6px;box-shadow:0 8px 24px rgba(80,20,60,.05)}
-.device img{display:block;width:100%;max-height:320px;object-fit:contain;border-radius:14px;background:#fff;margin-bottom:12px}
+.ph.wide{flex:none;width:100%;height:240px;border-radius:18px;margin-bottom:12px}
 .device b{display:block;font-size:20px;margin-bottom:6px;color:var(--rasp)}
 .device p{font-size:17px;margin:0 0 10px}
 .device p.small{font-size:14.5px;color:var(--muted);margin:0}
-.ritual{margin-top:26px;border-radius:22px;padding:20px 16px 8px;background:linear-gradient(165deg,var(--night),#2a1f4e 60%,var(--plum));color:#fff}
-.ritual h2{color:var(--gold);margin-top:0}
-.prod{display:flex;gap:14px;align-items:flex-start;padding:0 0 18px}
-.prod img{flex:0 0 104px;width:104px;height:104px;object-fit:cover;border-radius:16px;background:#fff}
-.prod b{display:block;font-size:20px;margin-bottom:3px;color:var(--gold)}
-.prod p{font-size:17px;margin:0;color:#e5e0f6;line-height:1.55}
+.ritual{margin-top:26px;border-radius:24px;padding:22px 16px 6px;background:linear-gradient(180deg,#fff 0%,#fdeef4 100%);border:1px solid var(--line);box-shadow:0 12px 30px rgba(120,30,80,.08)}
+.ritual h2{color:var(--rasp);margin-top:0}
+.prod{display:flex;gap:16px;align-items:flex-start;padding:0 0 24px}
+.ph{position:relative;flex:0 0 118px;width:118px;height:118px;border-radius:50%;overflow:hidden;isolation:isolate;background:radial-gradient(circle at 50% 42%,#fff 0%,#ffe2ee 55%,#f9c9dc 100%);box-shadow:0 8px 20px rgba(225,0,84,.14)}
+.ph img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;border-radius:0;background:transparent}
+.prod b{display:block;font-size:20px;margin-bottom:4px;color:var(--ink)}
+.prod p{font-size:17px;margin:0;color:#4a3844;line-height:1.55}
+.prod p.small{font-size:14.5px;color:var(--muted);margin-top:8px}
 .cta{margin:18px 0 6px;padding:16px;border-radius:18px;background:#fff;border:1px solid var(--line);text-align:center}
 .cta p{font-size:18px;margin:0 0 14px}
 .btn{display:inline-block;text-decoration:none;font-weight:800;font-size:18px;padding:16px 26px;border-radius:16px;color:#fff;background:linear-gradient(180deg,#ff4d92,var(--rasp));box-shadow:0 10px 24px rgba(225,0,84,.35)}
@@ -118,7 +120,7 @@ ol.steps li span{color:var(--muted);font-size:17px;display:block;margin-top:4px}
   <h2>Руками или аппаратом</h2>
   <p>Всё это можно делать руками, а можно доверить шею аппарату: он работает ровно и без усилия с вашей стороны.</p>
   <div class="device">
-    <img src="assets/shpargalki/massazher-shei.jpg" alt="Импульсный массажёр для шеи">
+    <div class="ph wide"><img src="assets/shpargalki/massazher-shei.jpg" alt="Импульсный массажёр для шеи"></div>
     <div>
       <b>Импульсный массажёр для шеи</b>
       <p>Компактное устройство для расслабления мышц шейно-воротниковой зоны дома. Массажные пластины и вибрирующие валики работают вместе, а нагрев помогает расслабиться глубже. 16 уровней интенсивности и 10 режимов, часть из них имитирует работу рук. Сам отключается через 15 минут, работает от аккумулятора с зарядкой по USB Type C, поэтому его удобно брать с собой на работу или в дорогу.</p>
@@ -134,9 +136,9 @@ ol.steps li span{color:var(--muted);font-size:17px;display:block;margin-top:4px}
 
   <div class="ritual">
     <h2>Для вашего вечернего ритуала</h2>
-    <div class="prod"><img src="assets/shpargalki/syvorotka.jpg" alt="Сыворотка PDRN">
+    <div class="prod"><span class="ph"><img src="assets/shpargalki/syvorotka.jpg" alt="Сыворотка PDRN"></span>
       <div><b>Сыворотка PDRN</b><p>Лёгкая текстура, которая быстро впитывается. После самомассажа кожа не остаётся липкой, и можно сразу готовиться ко сну. Увлажняет, делает кожу заметно более гладкой и подходит для ежедневного ухода. В основе призматический PDRN, который создаётся биотехнологическим синтезом без компонентов животного происхождения.</p></div></div>
-    <div class="prod"><img src="assets/shpargalki/krem.jpg" alt="Крем PDRN">
+    <div class="prod"><span class="ph"><img src="assets/shpargalki/krem.jpg" alt="Крем PDRN"></span>
       <div><b>Крем PDRN</b><p>Завершает вечер: после сыворотки кожа получает долгое увлажнение, становится более упругой и плотной на вид. Флакон с дозатором: нажали и взяли ровно столько, сколько нужно. Сначала сыворотка, потом крем.</p></div></div>
   </div>
 
@@ -186,9 +188,12 @@ ol.steps li span{color:var(--muted);font-size:17px;display:block;margin-top:4px}
 
   <div class="ritual">
     <h2>Для вашего вечернего ритуала</h2>
-    <div class="prod"><img src="assets/shpargalki/relax.jpg" alt="Какао-латте Relax">
-      <div><b>Какао-латте Relax</b><p>Пряный напиток, который помогает замедлиться и выдохнуть. Насыщенный шоколадный аромат, мягкий сливочный вкус кокоса и кэроба, тёплые ноты корицы, имбиря и мускатного ореха. В составе растительный комплекс для расслабления и эмоционального комфорта: пассифлора, ромашка и экстракт рейши. В упаковке 10 порций, то есть 10 спокойных вечеров. Это биологически активная добавка, а не лекарство.</p></div></div>
-    <div class="prod"><img src="assets/shpargalki/maska.jpg" alt="Маска PDRN">
+    <div class="prod"><span class="ph"><img src="assets/shpargalki/tea.jpg" alt="Травяной сбор Успокаивающий"></span>
+      <div><b>Травяной сбор «Успокаивающий»</b><p>Тёплая чашка, с которой вечер замедляется. В составе ромашка, лаванда, мелисса, иван-чай, плоды шиповника, фенхель, пустырник и корень валерианы. 100% натуральный продукт, в упаковке 21 фильтр-пакет. Положите 1–2 пакета в чашку, залейте 200–250 мл кипятка и настаивайте 5–10 минут.</p></div></div>
+    <div class="prod"><span class="ph"><img src="assets/shpargalki/relax.jpg" alt="Какао-латте Relax"></span><div><b>Какао-латте Relax</b><p>Пряный напиток, который помогает замедлиться и выдохнуть. Насыщенный шоколадный аромат, мягкий сливочный вкус кокоса и кэроба, тёплые ноты корицы, имбиря и мускатного ореха. В составе растительный комплекс для расслабления и эмоционального комфорта: пассифлора, ромашка и экстракт рейши. В упаковке 10 порций, то есть 10 спокойных вечеров. Это биологически активная добавка, а не лекарство.</p></div></div>
+    <div class="prod"><span class="ph"><img src="assets/shpargalki/balans.jpg" alt="Баланс нервной системы"></span>
+      <div><b>«Баланс нервной системы»</b><p>Если вечера напряжённые и со сном бывают трудности. В капсулах 5-HTP, фосфатидилсерин и гинкго билоба, а формула усилена экстрактом чёрного перца для лучшего усвоения. Поддерживает стабильное состояние нервной системы и помогает поддерживать здоровый сон. Принимают по 2 капсулы раз в день во время еды, курс 1 месяц.</p><p class="small">Биологически активная добавка, не лекарство. Нельзя при индивидуальной непереносимости компонентов, беременности и кормлении грудью. Перед применением проконсультируйтесь с врачом.</p></div></div>
+    <div class="prod"><span class="ph"><img src="assets/shpargalki/maska.jpg" alt="Маска PDRN"></span>
       <div><b>Маска для лица PDRN</b><p>Хороша для вечерней паузы, когда есть чуть больше времени. Интенсивно увлажняет, разглаживает кожу, повышает её упругость и делает более плотной и сияющей. Помогает быстро уменьшить видимые признаки усталости и стресса. Уже после первого применения лицо выглядит заметно более свежим и отдохнувшим. Флакон с дозатором-помпой: аккуратно и гигиенично.</p></div></div>
   </div>
 
@@ -238,11 +243,11 @@ ol.steps li span{color:var(--muted);font-size:17px;display:block;margin-top:4px}
 
   <div class="ritual">
     <h2>Для вашего праздничного образа</h2>
-    <div class="prod"><img src="assets/shpargalki/rumyana.jpg" alt="Румяна-кушон iSeul">
+    <div class="prod"><span class="ph"><img src="assets/shpargalki/rumyana.jpg" alt="Румяна-кушон iSeul"></span>
       <div><b>Румяна-кушон iSeul</b><p>Румянец в одно касание. Невесомая флюидная текстура легко растушёвывается, финиш пудровый и выглядит естественно. Тончайшее покрытие наслаивается без усилий и держится весь день. Подходит для щёк, губ и век: за секунды получается трендовый мономакияж. Подушечка-аппликатор поможет нанести даже на бегу.</p></div></div>
-    <div class="prod"><img src="assets/shpargalki/tush.jpg" alt="Тушь Hyaluronic Makeup">
+    <div class="prod"><span class="ph"><img src="assets/shpargalki/tush.jpg" alt="Тушь Hyaluronic Makeup"></span>
       <div><b>Гиалуроновая тушь Hyaluronic Makeup</b><p>Ресницы заметно гуще и объёмнее, взгляд открытый. Силиконовая щёточка с удлинёнными щетинками приподнимает ресницы и подкручивает от корней. Гиалуроновая кислота и аргановое масло ухаживают за ресницами, а кератин укрепляет их структуру.</p></div></div>
-    <div class="prod"><img src="assets/shpargalki/maslo.jpg" alt="Блеск-масло для губ">
+    <div class="prod"><span class="ph"><img src="assets/shpargalki/maslo.jpg" alt="Блеск-масло для губ"></span>
       <div><b>Блеск-масло для губ с гиалуроновой кислотой</b><p>Лёгкая текстура, которую почти не чувствуешь, при этом глубокое увлажнение и зеркальный блеск. Прозрачный оттенок подойдёт любому макияжу и цветотипу. Нанесите поверх помады или тинта, получится эффект «жидкого стекла».</p></div></div>
   </div>
 

@@ -18,52 +18,57 @@ body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-heigh
 /* шапка */
 .top{position:relative;padding:calc(28px + env(safe-area-inset-top)) 22px 22px;color:#fff;background:linear-gradient(165deg,var(--night) 0%,#2a1f4e 55%,var(--plum) 100%);overflow:hidden}
 .top::before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(225,0,84,.55),transparent 65%)}
-.brand{position:relative;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#d9d3f0;display:flex;gap:8px;align-items:center}
+.brand{position:relative;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:#d9d3f0;display:flex;gap:8px;align-items:center}
 .brand i{width:4px;height:4px;border-radius:50%;background:var(--gold)}
 .brand b{color:#fff}
-.num{position:relative;display:inline-block;margin:18px 0 4px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700}
-.top h1{position:relative;margin:0 0 10px;font-size:30px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.num{position:relative;display:inline-block;margin:18px 0 4px;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.top h1{position:relative;margin:0 0 12px;font-size:35px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
 .top h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--gold)}
-.promise{position:relative;margin:0;font-size:15.5px;color:#e5e0f6}
+.promise{position:relative;margin:0;font-size:19px;color:#e5e0f6;line-height:1.5}
 .meta{position:relative;display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.chip{font-size:12px;font-weight:700;padding:6px 11px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}
+.chip{font-size:14px;font-weight:700;padding:6px 11px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}
 /* вкладки */
 .tabs{display:flex;gap:8px;padding:14px 16px;position:sticky;top:0;z-index:10;background:rgba(255,248,242,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tabs a{flex:0 0 auto;text-decoration:none;font-size:13px;font-weight:700;padding:8px 14px;border-radius:99px;color:var(--muted);background:#fff;border:1px solid var(--line)}
+.tabs a{flex:0 0 auto;text-decoration:none;font-size:15px;font-weight:700;padding:8px 14px;border-radius:99px;color:var(--muted);background:#fff;border:1px solid var(--line)}
 .tabs a.on{color:#fff;background:var(--rasp);border-color:var(--rasp);box-shadow:0 6px 16px rgba(225,0,84,.28)}
 /* содержимое */
 .sh{display:none}
 .sh.on{display:block}
 .body{padding:22px 20px 8px}
-h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--rasp);margin:26px 0 10px;font-weight:800}
+h2{font-size:14.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--rasp);margin:26px 0 10px;font-weight:800}
 h2:first-child{margin-top:0}
-p{margin:0 0 12px;font-size:16px}
+p{margin:0 0 14px;font-size:19px;line-height:1.6}
 .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 16px 6px;box-shadow:0 8px 24px rgba(80,20,60,.05)}
 ul.need{list-style:none;padding:0;margin:0}
-ul.need li{position:relative;padding:0 0 10px 26px;font-size:15.5px}
+ul.need li{position:relative;padding:0 0 12px 28px;font-size:18.5px}
 ul.need li::before{content:"";position:absolute;left:2px;top:7px;width:9px;height:9px;border-radius:50%;background:linear-gradient(180deg,#ffe29a,var(--gold2))}
 ol.steps{list-style:none;counter-reset:s;padding:0;margin:0}
-ol.steps li{counter-increment:s;position:relative;padding:0 0 18px 50px;font-size:15.5px}
-ol.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:34px;height:34px;border-radius:50%;background:linear-gradient(180deg,#ff4d92,var(--rasp));color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(225,0,84,.3)}
-ol.steps li b{display:block;font-size:16.5px;margin-bottom:2px}
-ol.steps li span{color:var(--muted);font-size:14.5px;display:block;margin-top:3px}
-.warn{background:var(--blush);border-left:4px solid var(--rasp);border-radius:12px;padding:12px 14px;font-size:15px;margin:0 0 10px}
-.ok{background:var(--lav);border-radius:14px;padding:13px 15px;font-size:15.5px}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 22px 54px;font-size:18.5px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:38px;height:38px;font-size:18px;border-radius:50%;background:linear-gradient(180deg,#ff4d92,var(--rasp));color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(225,0,84,.3)}
+ol.steps li b{display:block;font-size:20px;margin-bottom:3px}
+ol.steps li span{color:var(--muted);font-size:17px;display:block;margin-top:4px}
+.warn{background:var(--blush);border-left:4px solid var(--rasp);border-radius:12px;padding:14px 16px;font-size:18px;margin:0 0 10px}
+.ok{background:var(--lav);border-radius:14px;padding:15px 17px;font-size:18.5px}
 /* ритуал и средства */
+.device{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;margin:0 0 6px;box-shadow:0 8px 24px rgba(80,20,60,.05)}
+.device img{display:block;width:100%;max-height:320px;object-fit:contain;border-radius:14px;background:#fff;margin-bottom:12px}
+.device b{display:block;font-size:20px;margin-bottom:6px;color:var(--rasp)}
+.device p{font-size:17px;margin:0 0 10px}
+.device p.small{font-size:14.5px;color:var(--muted);margin:0}
 .ritual{margin-top:26px;border-radius:22px;padding:20px 16px 8px;background:linear-gradient(165deg,var(--night),#2a1f4e 60%,var(--plum));color:#fff}
 .ritual h2{color:var(--gold);margin-top:0}
 .prod{display:flex;gap:14px;align-items:flex-start;padding:0 0 18px}
-.prod img{flex:0 0 96px;width:96px;height:96px;object-fit:cover;border-radius:16px;background:#fff}
-.prod b{display:block;font-size:17px;margin-bottom:3px;color:var(--gold)}
-.prod p{font-size:14.5px;margin:0;color:#e5e0f6;line-height:1.5}
+.prod img{flex:0 0 104px;width:104px;height:104px;object-fit:cover;border-radius:16px;background:#fff}
+.prod b{display:block;font-size:20px;margin-bottom:3px;color:var(--gold)}
+.prod p{font-size:17px;margin:0;color:#e5e0f6;line-height:1.55}
 .cta{margin:18px 0 6px;padding:16px;border-radius:18px;background:#fff;border:1px solid var(--line);text-align:center}
-.cta p{font-size:15.5px;margin:0 0 12px}
-.btn{display:inline-block;text-decoration:none;font-weight:800;font-size:16px;padding:14px 22px;border-radius:16px;color:#fff;background:linear-gradient(180deg,#ff4d92,var(--rasp));box-shadow:0 10px 24px rgba(225,0,84,.35)}
-.note{margin:18px 20px 0;font-size:12.5px;color:var(--muted)}
-.draft{margin:0;padding:10px 20px;font-size:12.5px;background:#fff3cf;color:#6a4b00;text-align:center;border-bottom:1px solid #f0dc9c}
+.cta p{font-size:18px;margin:0 0 14px}
+.btn{display:inline-block;text-decoration:none;font-weight:800;font-size:18px;padding:16px 26px;border-radius:16px;color:#fff;background:linear-gradient(180deg,#ff4d92,var(--rasp));box-shadow:0 10px 24px rgba(225,0,84,.35)}
+.note{margin:18px 20px 0;font-size:15px;color:var(--muted)}
+.draft{margin:0;padding:12px 20px;font-size:14.5px;background:#fff3cf;color:#6a4b00;text-align:center;border-bottom:1px solid #f0dc9c}
 .nav{display:flex;gap:10px;padding:18px 20px 36px}
-.nav a{flex:1;text-align:center;text-decoration:none;font-weight:800;font-size:14px;padding:13px;border-radius:14px;background:#fff;color:var(--ink);border:1px solid var(--line)}
+.nav a{flex:1;text-align:center;text-decoration:none;font-weight:800;font-size:16px;padding:13px;border-radius:14px;background:#fff;color:var(--ink);border:1px solid var(--line)}
 @media (min-width:560px){body{background:#efe6ea}}
 </style>
 </head>
@@ -109,6 +114,17 @@ ol.steps li span{color:var(--muted);font-size:14.5px;display:block;margin-top:3p
     <li><b>Шея</b>Проведите ладонями от ключиц вверх к подбородку, 5 раз. <span>Переднюю часть шеи по центру не давите.</span></li>
     <li><b>Выдох</b>Глубоко вдохните, на выдохе уроните плечи. Посидите минуту.</li>
   </ol>
+
+  <h2>Руками или аппаратом</h2>
+  <p>Всё это можно делать руками, а можно доверить шею аппарату: он работает ровно и без усилия с вашей стороны.</p>
+  <div class="device">
+    <img src="assets/shpargalki/massazher-shei.jpg" alt="Импульсный массажёр для шеи">
+    <div>
+      <b>Импульсный массажёр для шеи</b>
+      <p>Компактное устройство для расслабления мышц шейно-воротниковой зоны дома. Массажные пластины и вибрирующие валики работают вместе, а нагрев помогает расслабиться глубже. 16 уровней интенсивности и 10 режимов, часть из них имитирует работу рук. Сам отключается через 15 минут, работает от аккумулятора с зарядкой по USB Type C, поэтому его удобно брать с собой на работу или в дорогу.</p>
+      <p class="small">Нельзя использовать при кардиостимуляторе, эпилепсии, онкологических и инфекционных заболеваниях, температуре выше 38 °C, склонности к кровотечениям, беременности и лактации, тяжёлых сердечно-сосудистых заболеваниях и воспалении в зоне воздействия. Перед применением прочитайте инструкцию.</p>
+    </div>
+  </div>
 
   <h2>Частые ошибки</h2>
   <div class="warn">Сильно давить, растирать сухую кожу, торопиться. Движения должны быть медленными.</div>

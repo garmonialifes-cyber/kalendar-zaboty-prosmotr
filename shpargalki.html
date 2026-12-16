@@ -6,72 +6,67 @@
 <title>Шпаргалки · Календарь заботы</title>
 <style>
 :root{
-  --night:#1b1738; --plum:#4a1d52; --rasp:#E10054; --rasp2:#ff3d82; --gold:#F3C969; --gold2:#e0a93a;
-  --cream:#FFF8F2; --blush:#FDF0F3; --lav:#EFEAFC; --ink:#241224; --muted:#6d5d66; --line:#eadde4;
+  --g0:#0c1d14; --g1:#12291c; --g2:#1a3a28; --g3:#245238; --gold:#F3C969; --gold2:#e0a93a; --goldsoft:#ffe8a8;
+  --cream:#f6f0df; --muted:#b8c7b4; --line:rgba(243,201,105,.22); --rasp:#E10054;
   --sans:"Manrope","Montserrat",-apple-system,"SF Pro Text","Segoe UI",system-ui,sans-serif;
   --serif:Georgia,"Times New Roman",serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
-body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.55}
-.wrap{max-width:520px;margin:0 auto;background:var(--cream);min-height:100vh;box-shadow:0 0 60px rgba(40,10,40,.08)}
-/* шапка */
-.top{position:relative;padding:calc(28px + env(safe-area-inset-top)) 22px 22px;color:#fff;background:linear-gradient(165deg,var(--night) 0%,#2a1f4e 55%,var(--plum) 100%);overflow:hidden}
-.top::before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(225,0,84,.55),transparent 65%)}
-.brand{position:relative;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:#d9d3f0;display:flex;gap:8px;align-items:center}
+body{font-family:var(--sans);color:var(--cream);background:var(--g0);line-height:1.55}
+.wrap{max-width:520px;margin:0 auto;background:linear-gradient(180deg,var(--g1) 0%,var(--g0) 100%);min-height:100vh;box-shadow:0 0 60px rgba(0,0,0,.5)}
+.top{position:relative;padding:calc(28px + env(safe-area-inset-top)) 22px 24px;color:#fff;background:radial-gradient(500px 260px at 90% -10%,rgba(243,201,105,.28),transparent 65%),linear-gradient(165deg,var(--g3) 0%,var(--g2) 50%,var(--g1) 100%);overflow:hidden;border-bottom:1px solid var(--line)}
+.brand{position:relative;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:#d5e3d2;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .brand i{width:4px;height:4px;border-radius:50%;background:var(--gold)}
 .brand b{color:#fff}
 .num{position:relative;display:inline-block;margin:18px 0 4px;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700}
-.top h1{position:relative;margin:0 0 12px;font-size:35px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.top h1{position:relative;margin:0 0 12px;font-size:35px;line-height:1.1;font-weight:800;letter-spacing:-.02em;color:#fff}
 .top h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--gold)}
-.promise{position:relative;margin:0;font-size:19px;color:#e5e0f6;line-height:1.5}
+.promise{position:relative;margin:0;font-size:19px;color:#dfe9dc;line-height:1.5}
 .meta{position:relative;display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.chip{font-size:14px;font-weight:700;padding:6px 11px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}
-/* вкладки */
-.tabs{display:flex;gap:8px;padding:14px 16px;position:sticky;top:0;z-index:10;background:rgba(255,248,242,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.chip{font-size:14px;font-weight:700;padding:6px 12px;border-radius:99px;background:rgba(243,201,105,.12);border:1px solid rgba(243,201,105,.4);color:var(--goldsoft)}
+.tabs{display:flex;gap:8px;padding:14px 16px;position:sticky;top:0;z-index:10;background:rgba(12,29,20,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tabs a{flex:0 0 auto;text-decoration:none;font-size:15px;font-weight:700;padding:8px 14px;border-radius:99px;color:var(--muted);background:#fff;border:1px solid var(--line)}
-.tabs a.on{color:#fff;background:var(--rasp);border-color:var(--rasp);box-shadow:0 6px 16px rgba(225,0,84,.28)}
-/* содержимое */
+.tabs a{flex:0 0 auto;text-decoration:none;font-size:15px;font-weight:700;padding:8px 14px;border-radius:99px;color:var(--muted);background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.tabs a.on{color:#2b1c00;background:linear-gradient(180deg,#ffe29a,var(--gold) 55%,var(--gold2));border-color:var(--gold);box-shadow:0 6px 16px rgba(243,201,105,.3)}
 .sh{display:none}
 .sh.on{display:block}
 .body{padding:22px 20px 8px}
-h2{font-size:14.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--rasp);margin:26px 0 10px;font-weight:800}
+h2{font-size:14.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:28px 0 12px;font-weight:800}
 h2:first-child{margin-top:0}
-p{margin:0 0 14px;font-size:19px;line-height:1.6}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 16px 6px;box-shadow:0 8px 24px rgba(80,20,60,.05)}
+p{margin:0 0 14px;font-size:19px;line-height:1.6;color:var(--cream)}
+.card{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:18px;padding:16px 16px 6px}
 ul.need{list-style:none;padding:0;margin:0}
 ul.need li{position:relative;padding:0 0 12px 28px;font-size:18.5px}
-ul.need li::before{content:"";position:absolute;left:2px;top:7px;width:9px;height:9px;border-radius:50%;background:linear-gradient(180deg,#ffe29a,var(--gold2))}
+ul.need li::before{content:"";position:absolute;left:2px;top:8px;width:10px;height:10px;border-radius:50%;background:linear-gradient(180deg,#ffe29a,var(--gold2))}
 ol.steps{list-style:none;counter-reset:s;padding:0;margin:0}
 ol.steps li{counter-increment:s;position:relative;padding:0 0 22px 54px;font-size:18.5px}
-ol.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:38px;height:38px;font-size:18px;border-radius:50%;background:linear-gradient(180deg,#ff4d92,var(--rasp));color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(225,0,84,.3)}
-ol.steps li b{display:block;font-size:20px;margin-bottom:3px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:38px;height:38px;font-size:18px;border-radius:50%;background:linear-gradient(180deg,#ffe29a,var(--gold) 55%,var(--gold2));color:#2b1c00;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(243,201,105,.3)}
+ol.steps li b{display:block;font-size:20px;margin-bottom:3px;color:#fff}
 ol.steps li span{color:var(--muted);font-size:17px;display:block;margin-top:4px}
-.warn{background:var(--blush);border-left:4px solid var(--rasp);border-radius:12px;padding:14px 16px;font-size:18px;margin:0 0 10px}
-.ok{background:var(--lav);border-radius:14px;padding:15px 17px;font-size:18.5px}
-/* ритуал и средства */
-.device{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;margin:0 0 6px;box-shadow:0 8px 24px rgba(80,20,60,.05)}
+.warn{background:rgba(225,0,84,.12);border-left:4px solid var(--rasp);border-radius:12px;padding:14px 16px;font-size:18px;margin:0 0 10px}
+.ok{background:rgba(243,201,105,.12);border:1px solid rgba(243,201,105,.35);border-radius:14px;padding:15px 17px;font-size:18.5px}
+.device{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:20px;padding:14px;margin:0 0 6px}
 .ph.wide{flex:none;width:100%;height:240px;border-radius:18px;margin-bottom:12px}
-.device b{display:block;font-size:20px;margin-bottom:6px;color:var(--rasp)}
+.device b{display:block;font-size:20px;margin-bottom:6px;color:var(--gold)}
 .device p{font-size:17px;margin:0 0 10px}
 .device p.small{font-size:14.5px;color:var(--muted);margin:0}
-.ritual{margin-top:26px;border-radius:24px;padding:22px 16px 6px;background:linear-gradient(180deg,#fff 0%,#fdeef4 100%);border:1px solid var(--line);box-shadow:0 12px 30px rgba(120,30,80,.08)}
-.ritual h2{color:var(--rasp);margin-top:0}
+.ritual{margin-top:28px;border-radius:24px;padding:22px 16px 6px;background:linear-gradient(180deg,var(--g3) 0%,var(--g2) 100%);border:1px solid rgba(243,201,105,.35);box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.ritual h2{color:var(--gold);margin-top:0}
 .prod{display:flex;flex-direction:column;align-items:center;text-align:left;gap:14px;padding:0 0 28px}
-.ph{position:relative;flex:0 0 auto;width:170px;height:170px;border-radius:50%;overflow:hidden;isolation:isolate;background:radial-gradient(circle at 50% 42%,#fff 0%,#ffe2ee 55%,#f9c9dc 100%);box-shadow:0 8px 20px rgba(225,0,84,.14)}
+.ph{position:relative;flex:0 0 auto;width:170px;height:170px;border-radius:50%;overflow:hidden;isolation:isolate;background:radial-gradient(circle at 50% 42%,#fffdf5 0%,#f7ecc9 60%,#efd88f 100%);box-shadow:0 0 0 3px rgba(243,201,105,.35),0 10px 24px rgba(0,0,0,.35)}
 .ph img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;border-radius:0;background:transparent}
-.prod b{display:block;font-size:20px;margin-bottom:4px;color:var(--ink)}
-.prod p{font-size:17px;margin:0;color:#4a3844;line-height:1.55}
+.prod b{display:block;font-size:20px;margin-bottom:4px;color:var(--gold)}
+.prod p{font-size:17px;margin:0;color:#e8efe4;line-height:1.55}
 .prod p.small{font-size:14.5px;color:var(--muted);margin-top:8px}
-.cta{margin:18px 0 6px;padding:16px;border-radius:18px;background:#fff;border:1px solid var(--line);text-align:center}
+.cta{margin:20px 0 6px;padding:18px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid var(--line);text-align:center}
 .cta p{font-size:18px;margin:0 0 14px}
-.btn{display:inline-block;text-decoration:none;font-weight:800;font-size:18px;padding:16px 26px;border-radius:16px;color:#fff;background:linear-gradient(180deg,#ff4d92,var(--rasp));box-shadow:0 10px 24px rgba(225,0,84,.35)}
+.btn{display:inline-block;text-decoration:none;font-weight:800;font-size:18px;padding:16px 26px;border-radius:16px;color:#2b1c00;background:linear-gradient(180deg,#ffe29a,var(--gold) 55%,var(--gold2));box-shadow:0 10px 24px rgba(243,201,105,.35)}
 .note{margin:18px 20px 0;font-size:15px;color:var(--muted)}
 .draft{margin:0;padding:12px 20px;font-size:14.5px;background:#fff3cf;color:#6a4b00;text-align:center;border-bottom:1px solid #f0dc9c}
 .nav{display:flex;gap:10px;padding:18px 20px 36px}
-.nav a{flex:1;text-align:center;text-decoration:none;font-weight:800;font-size:16px;padding:13px;border-radius:14px;background:#fff;color:var(--ink);border:1px solid var(--line)}
-@media (min-width:560px){body{background:#efe6ea}}
+.nav a{flex:1;text-align:center;text-decoration:none;font-weight:800;font-size:16px;padding:13px;border-radius:14px;background:rgba(255,255,255,.06);color:var(--cream);border:1px solid var(--line)}
+@media (min-width:560px){body{background:#06100a}}
 </style>
 </head>
 <body>
@@ -191,8 +186,8 @@ ol.steps li span{color:var(--muted);font-size:17px;display:block;margin-top:4px}
     <div class="prod"><span class="ph"><img src="assets/shpargalki/tea.jpg" alt="Травяной сбор Успокаивающий"></span>
       <div><b>Травяной сбор «Успокаивающий»</b><p>Тёплая чашка, с которой вечер замедляется. В составе ромашка, лаванда, мелисса, иван-чай, плоды шиповника, фенхель, пустырник и корень валерианы. 100% натуральный продукт, в упаковке 21 фильтр-пакет. Положите 1–2 пакета в чашку, залейте 200–250 мл кипятка и настаивайте 5–10 минут.</p></div></div>
     <div class="prod"><span class="ph"><img src="assets/shpargalki/relax.jpg" alt="Какао-латте Relax"></span><div><b>Какао-латте Relax</b><p>Пряный напиток, который помогает замедлиться и выдохнуть. Насыщенный шоколадный аромат, мягкий сливочный вкус кокоса и кэроба, тёплые ноты корицы, имбиря и мускатного ореха. В составе растительный комплекс для расслабления и эмоционального комфорта: пассифлора, ромашка и экстракт рейши. В упаковке 10 порций, то есть 10 спокойных вечеров. Это функциональный напиток, а не лекарство.</p></div></div>
-    <div class="prod"><span class="ph"><img src="assets/shpargalki/balans.jpg" alt="Баланс нервной системы"></span>
-      <div><b>«Баланс нервной системы»</b><p>Если вечера напряжённые и со сном бывают трудности. В капсулах 5-HTP, фосфатидилсерин и гинкго билоба, а формула усилена экстрактом чёрного перца для лучшего усвоения. Поддерживает стабильное состояние нервной системы и помогает поддерживать здоровый сон. Принимают по 2 капсулы раз в день во время еды, курс 1 месяц.</p><p class="small">Биологически активная добавка, не лекарство. Нельзя при индивидуальной непереносимости компонентов, беременности и кормлении грудью. Перед применением проконсультируйтесь с врачом.</p></div></div>
+    <div class="prod"><span class="ph"><img src="assets/shpargalki/son.jpg" alt="Поддержка сна и биоритмов"></span>
+      <div><b>«Поддержка сна и биоритмов»</b><p>Если вечером трудно отпустить день и со сном бывают сложности. Мягко расслабляет, помогает сохранять спокойствие и собранность и поддерживает естественный режим сна и бодрствования. Обладает антистрессовым эффектом и помогает нервной системе восстанавливаться во время сна. Формула усилена экстрактом чёрного перца для лучшего усвоения. В упаковке 60 капсул. Принимают по 2 капсулы раз в день во время еды, курс 1 месяц.</p><p class="small">Биологически активная добавка, не лекарство. Нельзя при индивидуальной непереносимости компонентов, беременности и кормлении грудью. Перед применением проконсультируйтесь с врачом.</p></div></div>
     <div class="prod"><span class="ph"><img src="assets/shpargalki/maska.jpg" alt="Маска PDRN"></span>
       <div><b>Маска для лица PDRN</b><p>Хороша для вечерней паузы, когда есть чуть больше времени. Интенсивно увлажняет, разглаживает кожу, повышает её упругость и делает более плотной и сияющей. Помогает быстро уменьшить видимые признаки усталости и стресса. Уже после первого применения лицо выглядит заметно более свежим и отдохнувшим. Флакон с дозатором-помпой: аккуратно и гигиенично.</p></div></div>
   </div>

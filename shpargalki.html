@@ -586,35 +586,9 @@ ol.steps li span{color:var(--muted);font-size:17px;display:block;margin-top:4px}
   <div class="ok">Через неделю привычка уже часть вашего вечера, и вы делаете её почти без усилий.</div>
 
   <h2>Или создайте трекер сами</h2>
-  <p>Если хочется трекер под себя, скопируйте этот запрос и вставьте в любую нейросеть, например в ChatGPT или Claude. Она сделает такой же файл, и вы сможете его настроить как угодно.</p>
-  <div class="prompt" id="hp">Сделай для меня трекер привычек одним файлом HTML, который открывается в браузере телефона и не требует интернета и сервера.
+  <p>Хотите трекер в своём стиле, с вашими цветами и привычками? Любая нейросеть, например ChatGPT, соберёт его по готовому запросу. На странице трекера всё расписано по шагам: что скопировать, куда вставить и как поставить на телефон.</p>
+  <div class="btns"><a class="btn" href="habits.html#svoy">Сделать свой трекер: 5 шагов</a></div>
 
-Что нужно:
-1. Я могу добавить до 8 привычек и удалить любую.
-2. Для каждой привычки показаны последние 7 дней, нажатием на кружок я отмечаю день выполненным.
-3. Показывай серию: сколько дней подряд выполнена привычка.
-4. Все отметки сохраняются в localStorage на моём телефоне.
-5. Дизайн: тёмно-зелёный фон, золотые акценты, крупные кнопки и крупный шрифт, удобно нажимать пальцем.
-6. Весь текст на русском языке.
-7. Добавь короткую подсказку, как поставить страницу на главный экран телефона.
-
-Отдай готовый код целиком одним блоком.</div>
-  <button class="copy" type="button" onclick="(function(b){var t=document.getElementById('hp').innerText;function ok(){b.textContent='Скопировано';setTimeout(function(){b.textContent='Скопировать запрос'},2000)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok)}else{var r=document.createRange();r.selectNodeContents(document.getElementById('hp'));var x=getSelection();x.removeAllRanges();x.addRange(r);document.execCommand('copy');ok()}})(this)">Скопировать запрос</button>
-
-  <div class="ritual">
-    <h2>Для вашей привычки</h2>
-    <div class="prod"><span class="ph full"><img src="assets/shpargalki/headspa-full.jpg" alt="HeadSpa в Oil Massage"></span>
-      <div><b>HeadSpa: программа «Начало» в Oil Massage</b><p>Забота о голове и лице за один визит. Ручной массаж головы, пенный массаж головы, шеи и зоны декольте, массаж гребнями и массажёрами, акваспа для головы с тёплыми струями воды, уход за кожей головы и базовый уход для лица: тонизация, увлажнение, питание. Вы уходите с глубоким расслаблением, снятым напряжением, ухоженными волосами и свежей кожей.</p><p class="small">Есть противопоказания, уточняйте у мастера. Запись в салоне Oil Massage.</p></div></div>
-    <div class="prod"><span class="ph full"><img src="assets/shpargalki/syvorotka-full.jpg" alt="Сыворотка PDRN"></span>
-      <div><b>Сыворотка PDRN</b><p>Лёгкая текстура, которая быстро впитывается. Увлажняет и делает кожу заметно более гладкой, подходит для ежедневного ухода. Наносите на очищенную кожу перед кремом.</p></div></div>
-    <div class="prod"><span class="ph full"><img src="assets/shpargalki/krem-full.jpg" alt="Крем PDRN"></span>
-      <div><b>Крем PDRN</b><p>Долгое увлажнение, больше упругости и плотности на вид. Флакон с дозатором, поэтому крем остаётся чистым и расходуется экономно.</p></div></div>
-    <div class="prod"><span class="ph full"><img src="assets/shpargalki/veki-full.jpg" alt="Крем для век PDRN"></span>
-      <div><b>Крем для век PDRN</b><p>Для нежной кожи вокруг глаз. Увлажняет, разглаживает микрорельеф и придаёт отдохнувший вид. Удлинённый аппликатор для точного нанесения.</p></div></div>
-  </div>
-
-  <div class="cta"><p>Хотите подобрать комплексный уход за кожей? Напишите Светлане в Telegram, она подберёт и подскажет, какие средства нужны именно для вашей кожи. <b>Успевайте приобрести со скидкой 20%.</b></p>
-    <div class="btns"><a class="btn" href="https://t.me/svetlana_ustratova?text=Здравствуйте!%20Хочу%20подобрать%20комплексный%20уход%20за%20кожей">Написать в Telegram</a><a class="btn alt" href="https://max.ru/u/f9LHodD0cOJiMMhpGarq1JZlGRBVbKJrsSfLF8ajoun5FSAtoGqpHRxVgio">Написать в MAX</a></div></div>
   <div class="nav"><a href="#h">← Предыдущая</a><a href="#j">Следующая →</a></div>
 </div>
 </article>

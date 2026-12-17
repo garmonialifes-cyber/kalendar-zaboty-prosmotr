@@ -44,6 +44,13 @@ h2{font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--go
 .how b{color:var(--txt)}
 .foot{margin-top:26px;font-size:14.5px;color:var(--mut)}
 .foot a{color:var(--soft)}
+.steps{list-style:none;counter-reset:s;margin:0;padding:0}
+.steps li{counter-increment:s;position:relative;padding:0 0 18px 52px;font-size:16.5px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:38px;height:38px;border-radius:50%;background:linear-gradient(180deg,#ffe29a,var(--gold) 55%,var(--gold2));color:#2b1c00;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center}
+.steps b{display:block;font-size:18px;margin-bottom:3px}
+.steps span{color:var(--mut);font-size:15.5px}
+.prompt{margin:10px 0 4px;padding:14px 16px;border-radius:14px;background:rgba(0,0,0,.28);border:1px dashed var(--line);font-size:15.5px;line-height:1.5;white-space:pre-wrap;color:var(--soft)}
+.copy{margin-top:10px;font-family:inherit}
 </style>
 </head>
 <body>
@@ -60,6 +67,32 @@ h2{font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--go
 
   <div id="list"></div>
   <div class="msg" id="msg" hidden></div>
+
+  <h2 id="svoy">Хотите свой трекер в своём стиле?</h2>
+  <p class="how">Любая нейросеть соберёт такой трекер под вас: с вашими цветами, привычками и настроением. Это пять простых шагов.</p>
+  <ol class="steps">
+    <li><b>Скопируйте запрос</b>Нажмите кнопку под списком, и запрос окажется в буфере обмена.</li>
+    <li><b>Откройте нейросеть</b>Например, ChatGPT: chatgpt.com или приложение на телефоне. Подойдёт и любая другая нейросеть.</li>
+    <li><b>Вставьте запрос и впишите своё</b>В двух местах в квадратных скобках напишите свой стиль (например, «нежно-розовый с золотом, спокойное настроение») и свои привычки.</li>
+    <li><b>Отправьте и дождитесь результата</b>Нейросеть выдаст готовую страницу. Если она показывает предпросмотр, откройте его и проверьте: добавляется ли привычка, ставятся ли отметки.</li>
+    <li><b>Сохраните и поставьте на экран</b>Попросите нейросеть: «Скажи пошагово, как сохранить это как файл и открыть на моём телефоне». Что-то не нравится, напишите ей: «Сделай кнопки крупнее» или «Поменяй цвета на ...», она исправит.</li>
+  </ol>
+  <div class="prompt" id="hp">Сделай для меня трекер привычек одним файлом HTML, который открывается в браузере телефона и не требует интернета и сервера.
+
+Мой стиль: [опишите цвета и настроение, например: нежно-розовый и золотой, спокойно и празднично].
+Мои привычки: [перечислите, например: стакан воды утром, самомассаж лица, вечерний ритуал].
+
+Что нужно:
+1. Я могу добавить до 8 привычек и удалить любую.
+2. Для каждой привычки показаны последние 7 дней, нажатием на кружок я отмечаю день выполненным.
+3. Показывай серию: сколько дней подряд выполнена привычка.
+4. Все отметки сохраняются в localStorage на моём телефоне.
+5. Крупные кнопки и крупный шрифт, удобно нажимать пальцем.
+6. Весь текст на русском языке.
+7. Добавь короткую подсказку, как поставить страницу на главный экран телефона.
+
+Отдай готовый код целиком одним блоком. Если можешь, покажи предпросмотр. После этого объясни пошагово, как сохранить его как файл и открыть на телефоне.</div>
+  <button class="btn copy" type="button" id="cp">Скопировать запрос</button>
 
   <h2>Как поставить на главный экран</h2>
   <p class="how"><b>iPhone (Safari):</b> нажмите «Поделиться» и выберите «На экран Домой».<br><b>Android (Chrome):</b> меню из трёх точек, затем «Добавить на главный экран».<br>Тогда трекер открывается одним нажатием, как приложение.</p>
@@ -104,6 +137,9 @@ h2{font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--go
     if(t.dataset.k!==undefined){var h=H[+t.dataset.i];if(h.d[t.dataset.k])delete h.d[t.dataset.k];else h.d[t.dataset.k]=1;save();render()}
     else if(t.dataset.del!==undefined){if(confirm('Удалить привычку вместе с отметками?')){H.splice(+t.dataset.del,1);save();render()}}
   });
+  document.getElementById('cp').addEventListener('click',function(){var b=this,el=document.getElementById('hp'),t=el.innerText;function ok(){b.textContent='Скопировано';setTimeout(function(){b.textContent='Скопировать запрос'},2000)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){fb()})}else fb();
+    function fb(){var r=document.createRange();r.selectNodeContents(el);var x=getSelection();x.removeAllRanges();x.addRange(r);try{document.execCommand('copy');ok()}catch(e){}}});
   render();
 })();
 </script>

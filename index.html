@@ -595,12 +595,12 @@ function certHTML(){
   return `<div class="cert"><div class="top"><span>Сертификат</span><span>OiL MASSAGE × FABERLIC</span></div>
    <div class="pct">${S.pct}%</div><div class="what">скидка на массаж · один визит</div>
    <div class="line"></div>
-   <div class="code"><b>${S.code}</b><span>действует<br>до 31 января</span></div></div>`;
+   <div class="code"><b>${S.code}</b><span>действует<br>до 31 января</span></div></div><p class="t" style="font-weight:700;color:var(--navy);margin:14px 0 6px">Сделайте скриншот этого экрана и покажите код администратору при визите.</p>`;
 }
 const TIER={
  5:['Приятное начало','5% на массаж. Впереди 9 дней подарков: каждый день новое окошко.'],
  15:['Отличный сюрприз','15% на массаж. Каждый день вас ждёт новое окошко и шпаргалка.'],
- 30:['Главный сюрприз','30%! Такие выпадают очень редко. Покажите код администратору при записи.']
+ 30:['Главный сюрприз','30%! Такие выпадают очень редко.']
 };
 function finishSpin(){
   confetti(S.pct===30?1.7:1);
@@ -676,7 +676,7 @@ function clickTile(n,el){
   el.classList.add('swing');setTimeout(()=>confetti(.35),300);
   setTimeout(()=>{S.opened[n]=true;if(n===S.day&&n>=2)S.live[n]=true;renderCal();openWindow(n)},800);
 }
-$('#myCert').onclick=()=>openSheet(`<div class="sh-kicker"><i>1</i> Ваш сертификат</div><h3>Скидка на массаж</h3>${certHTML()}<p class="t">Назовите код администратору при записи. Один сертификат на один визит.</p><button class="dark-btn gold" onclick="toast('Показали администратору')">Показать администратору</button>`);
+$('#myCert').onclick=()=>openSheet(`<div class="sh-kicker"><i>1</i> Ваш сертификат</div><h3>Скидка на массаж</h3>${certHTML()}<p class="t">Один сертификат на один визит.</p><button class="dark-btn gold" onclick="toast('Показали администратору')">Показать администратору</button>`);
 
 /* ---------- шторка ---------- */
 function openSheet(html,init){$('#sheetBody').innerHTML=html;$('#sheetBody').scrollTop=0;$('#sheet').classList.add('on');$('#backdrop').classList.add('on');init&&init($('#sheetBody'))}
@@ -693,7 +693,7 @@ function openWindow(n){
   openSheet(head(n,SH[n-1].t,'Шпаргалка дня')+'<p class="t">В шпаргалке коротко и по шагам: что понадобится, как делать и как понять, что получилось.</p>'+shCardHTML(n));
   renderCal();
 }
-function w1(n){openSheet(head(n,'Ваша скидка на массаж',null)+certHTML()+`<p class="t">Назовите код при записи. Сертификат хранится в календаре.</p>`)}
+function w1(n){openSheet(head(n,'Ваша скидка на массаж',null)+certHTML()+`<p class="t">Сертификат хранится в календаре.</p>`)}
 
 const QS=[
  {k:'zone',q:'Где сейчас больше всего напряжения?',o:['Шея и плечи','Спина','Ноги','Руки']},
@@ -954,7 +954,7 @@ function showHeadspa(){
   const code=S.w3code;
   openSheet(`<div class="sh-kicker"><i>★</i> Колесо HeadSpa</div><h3>Скидка ${S.w3}% на HeadSpa «Начало»</h3>
    <div class="cert"><div class="top"><span>Сертификат</span><span>OiL MASSAGE × FABERLIC</span></div><div class="pct">${S.w3}%</div><div class="what">скидка на процедуру HeadSpa «Начало»</div><div class="line"></div><div class="code"><b>${code}</b><span>действует<br>до 31 января</span></div></div>
-   <p class="t">Покажите код администратору Oil Massage при записи на процедуру. Скидка действует на один визит.</p>
+   <p class="t" style="font-weight:700;color:var(--navy);margin:14px 0 6px">Сделайте скриншот этого экрана и покажите код администратору при визите.</p><p class="t">Скидка действует на один визит в салоне Oil Massage.</p>
    <div class="note-demo">Черновик: размер скидок и порядок записи ждут подтверждения салона.</div>
    <button class="dark-btn rasp" onclick="closeSheet()">Хорошо</button>`)
 }

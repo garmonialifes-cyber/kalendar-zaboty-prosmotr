@@ -338,11 +338,11 @@ textarea:focus{border-color:var(--raspberry)}
   <aside class="notes">
     <span class="tag">Прототип</span>
     <h1>Календарь заботы</h1>
-    <p>Так это увидит гостья салона: сканирует QR на каталоге, принимает согласие, крутит колесо и получает скидку на массаж. С 17 декабря каждый день открывает окошко с заботой о себе и шпаргалкой.</p>
+    <p>Так это увидит гостья салона: сканирует QR на каталоге, принимает согласие, крутит колесо и получает скидку на массаж. С 17 декабря каждый день открывает окошко с заботой о себе и рекомендацией.</p>
     <ol>
       <li>Примите согласие на обработку данных.</li>
       <li>Нажмите «Открыть подарок» и крутите колесо массажа.</li>
-      <li>Сразу после этого один раз крутите колесо FABERLIC: выпадет подбор или скидка на продукт. Дальше каждый день окошко и шпаргалка.</li>
+      <li>Сразу после этого один раз крутите колесо FABERLIC: выпадет подбор или скидка на продукт. Дальше каждый день окошко и рекомендация.</li>
       <li>За все 10 окошек бьюти-бокс для красоты: напишите Светлане.</li>
     </ol>
     <div class="demo">
@@ -357,7 +357,7 @@ textarea:focus{border-color:var(--raspberry)}
         <span style="font-size:14px;color:#c9c5df;align-self:center">Что выпадет:</span>
         <button data-force="5">5%</button><button data-force="15">15%</button><button data-force="30">30%</button><button data-force="0">как повезёт</button>
       </div>
-      <small style="margin-bottom:6px">Колесо FABERLIC: что выпадет</small><div class="row" style="margin-top:6px"><button data-f2="gift">скидка</button><button data-f2="cons">подбор</button><button data-f2="0">как повезёт</button></div><small>В боте у гостьи кнопок управления нет. Окошки открываются по одному в день. Оба колеса крутятся один раз. Дальше каждый день окошко и шпаргалка.</small>
+      <small style="margin-bottom:6px">Колесо FABERLIC: что выпадет</small><div class="row" style="margin-top:6px"><button data-f2="gift">скидка</button><button data-f2="cons">подбор</button><button data-f2="0">как повезёт</button></div><small>В боте у гостьи кнопок управления нет. Окошки открываются по одному в день. Оба колеса крутятся один раз. Дальше каждый день окошко и рекомендация.</small>
     </div>
     <p style="margin-top:14px;font-size:14.5px;color:#9a96b8">Названия товаров, цены и имя мастера условные. В боте подставим реальные товары и цены из каталога FABERLIC.</p>
   </aside>
@@ -374,7 +374,7 @@ textarea:focus{border-color:var(--raspberry)}
         <div class="eyebrow" style="margin-top:20px">Подарки уже ждут</div>
         <h2>Оставьте согласия,<br>чтобы мы могли<br>подарить вам подарки</h2>
         <label class="chk"><input type="checkbox" id="c1"><span>Согласие на обработку персональных данных</span></label>
-        <label class="chk"><input type="checkbox" id="c2"><span>Согласие на получение подарков, шпаргалок и информации о продукции FABERLIC</span></label>
+        <label class="chk"><input type="checkbox" id="c2"><span>Согласие на получение подарков, рекомендаций и информации о продукции FABERLIC</span></label>
         <button class="btn" id="accept" disabled style="margin-top:20px">Принимаю и начинаю</button>
         <button class="linkbtn" id="readFull">Условия полностью</button>
         
@@ -450,7 +450,7 @@ textarea:focus{border-color:var(--raspberry)}
       <div class="garland" id="g4"></div>
       <div class="brand"><svg class="bv"><use href="#vt"/></svg><b>OiL MASSAGE</b><i></i><span>× FABERLIC</span></div>
       <h2>Колесо FABERLIC</h2>
-      <p>Одна попытка на весь календарь: выпадет подбор или скидка на продукт. А шпаргалки ждут в окошках каждый день.</p>
+      <p>Одна попытка на весь календарь: выпадет подбор или скидка на продукт. А рекомендации ждут в окошках каждый день.</p>
       <div class="wheel-wrap" id="wheelWrap2">
         <div class="rim"></div>
         <div class="bulbs" id="bulbs2"></div>
@@ -485,7 +485,7 @@ textarea:focus{border-color:var(--raspberry)}
     <div id="demoFab"><div class="menu"><button id="fDay" class="acc">Следующий день +1</button><button id="fHead">Колесо HeadSpa</button><button id="fReset">Начать сначала</button><small>Это просмотр для вас, у гостей этих кнопок нет.</small></div><button class="fab" id="fFab">показ</button></div>
     <div id="backdrop"></div>
     <div id="sheet"><div class="grab"></div><button class="x" id="sheetX">×</button><div id="sheetBody"></div></div>
-    <div id="shpOv"><div class="bar"><button id="shpBack">← К календарю</button><b id="shpTitle"></b></div><iframe id="shpFrame" title="Шпаргалка"></iframe></div>
+    <div id="shpOv"><div class="bar"><button id="shpBack">← К календарю</button><b id="shpTitle"></b></div><iframe id="shpFrame" title="Рекомендация"></iframe></div>
     <div id="toast"></div>
   </div>
 </div>
@@ -599,7 +599,7 @@ function certHTML(){
 }
 const TIER={
  5:['Приятное начало','5% на массаж. Впереди 9 дней подарков: каждый день новое окошко.'],
- 15:['Отличный сюрприз','15% на массаж. Каждый день вас ждёт новое окошко и шпаргалка.'],
+ 15:['Отличный сюрприз','15% на массаж. Каждый день вас ждёт новое окошко и рекомендация.'],
  30:['Главный сюрприз','30%! Такие выпадают очень редко.']
 };
 function finishSpin(){
@@ -620,15 +620,15 @@ function finishSpin(){
 /* ---------- календарь ---------- */
 const WIN=[
  {t:'Сюрприз',p:'Скидка на массаж',ic:'gift'},
- {t:'Вечер для себя',p:'Шпаргалка дня',ic:'leaf'},
- {t:'Праздничный макияж',p:'Шпаргалка дня',ic:'head'},
- {t:'Расслабление до утра',p:'Шпаргалка дня',ic:'drop'},
- {t:'Свежий взгляд',p:'Шпаргалка дня',ic:'star'},
- {t:'Перед Новым годом',p:'Шпаргалка дня',ic:'bag'},
- {t:'Праздничный стол без тяжести',p:'Шпаргалка дня',ic:'heart'},
- {t:'Красивые руки',p:'Шпаргалка дня',ic:'chat'},
- {t:'Как сделать заботу о себе привычкой',p:'Шпаргалка дня',ic:'spark'},
- {t:'Подарок себе на праздники',p:'Шпаргалка дня',ic:'mail'}
+ {t:'Вечер для себя',p:'Рекомендация дня',ic:'leaf'},
+ {t:'Праздничный макияж',p:'Рекомендация дня',ic:'head'},
+ {t:'Расслабление до утра',p:'Рекомендация дня',ic:'drop'},
+ {t:'Свежий взгляд',p:'Рекомендация дня',ic:'star'},
+ {t:'Перед важным событием',p:'Рекомендация дня',ic:'bag'},
+ {t:'Праздничный стол без тяжести',p:'Рекомендация дня',ic:'heart'},
+ {t:'Красивые руки',p:'Рекомендация дня',ic:'chat'},
+ {t:'Как сделать заботу о себе привычкой',p:'Рекомендация дня',ic:'spark'},
+ {t:'Подарок себе на праздники',p:'Рекомендация дня',ic:'mail'}
 ];
 window.dateOf=window.dateOf||function(n){return (15+n)+' декабря'};
 function renderCal(){
@@ -658,7 +658,7 @@ function renderStreak(){
     :`<div class="hint">Откройте все 10 окошек, и Светлана подарит вам бьюти-бокс для красоты.</div>`);
   const cl=$('#claim');if(cl)cl.onclick=claimGift;
   if(window.renderWheel3Btn)renderWheel3Btn();
-  const sb=$('#shelfBtn');if(sb){const got=Object.keys(S.sh).length;sb.innerHTML=`<div><b>Мои шпаргалки</b><span>Новая каждый день. Забрано ${got} из 10.</span></div><em>открыть</em>`}
+  const sb=$('#shelfBtn');if(sb){const got=Object.keys(S.sh).length;sb.innerHTML=`<div><b>Мои рекомендации</b><span>Новая каждый день. Забрано ${got} из 10.</span></div><em>открыть</em>`}
   const b=$('#wheel2Btn');
   if(S.w2done){b.className='wheel2';b.innerHTML='<div><b>Мой приз с колеса</b><span>'+S.prize.t+'</span></div><em>открыть</em>'}
   else{b.className='wheel2 hot';b.innerHTML='<div><b>Крутите колесо FABERLIC</b><span>Одна попытка на весь календарь. Нажмите, чтобы узнать, что вам выпадет.</span></div><em>крутить</em>'}
@@ -690,7 +690,7 @@ const demoNote='<div class="note-demo">Демо: в боте здесь буду
 function openWindow(n){
   if(n===1){w1(n);return}
   S.sh[n]=true;
-  openSheet(head(n,SH[n-1].t,'Шпаргалка дня')+'<p class="t">В шпаргалке коротко и по шагам: что понадобится, как делать и как понять, что получилось.</p>'+shCardHTML(n));
+  openSheet(head(n,SH[n-1].t,'Рекомендация дня')+'<p class="t">В рекомендации коротко и по шагам: что понадобится, как делать и как понять, что получилось.</p>'+shCardHTML(n));
   renderCal();
 }
 function w1(n){openSheet(head(n,'Ваша скидка на массаж',null)+certHTML()+`<p class="t">Сертификат хранится в календаре.</p>`)}
@@ -761,7 +761,7 @@ function w4(n){
 }
 
 function w5(n){
-  openSheet(head(n,'Свежий взгляд','Шпаргалка дня')+`<p class="t">Сегодня в окошке шпаргалка о том, как вернуть взгляду свежесть даже после долгого дня.</p>`);
+  openSheet(head(n,'Свежий взгляд','Рекомендация дня')+`<p class="t">Сегодня в окошке рекомендация о том, как вернуть взгляду свежесть даже после долгого дня.</p>`);
 }
 
 function w6(n){
@@ -887,23 +887,23 @@ function wt(it){if(STOCK[it.k]!==undefined&&STOCK[it.k]<=0)return 0;
   if(it.phys&&S.phys)return 0;if(it.k==='cons'&&S.cons)return 0;
   const f=S.force2;if(f==='gift')return it.disc?1:0;if(f==='cons')return it.k==='cons'?1:0;return it.w}
 function pick2(){let ws=W2.map(wt);if(!ws.some(x=>x>0)){const f=S.force2;S.force2=0;ws=W2.map(wt);S.force2=f}const tot=ws.reduce((a,x)=>a+x,0)||1;let r=Math.random()*tot;for(let i=0;i<N2;i++){r-=ws[i];if(r<0)return i}return 0}
-/* шпаргалки */
+/* рекомендации */
 const SH=[{t:'Лицо и шея за 7 минут',k:'a'},{t:'Вечер для себя',k:'b'},{t:'Праздничный макияж',k:'c'},{t:'Расслабление до утра',k:'d'},{t:'Свежий взгляд',k:'e'},{t:'Перед важным событием',k:'f'},{t:'Праздничный стол без тяжести',k:'g'},{t:'Красивые руки',k:'h'},{t:'Как сделать заботу о себе привычкой',k:'i'},{t:'Подарок себе на праздники',k:'j'}];
-function shCardHTML(d){return `<div class="shcard"><b>Шпаргалка дня: ${SH[d-1].t}</b><span>Лежит у вас на полке «Мои шпаргалки»</span><button class="dark-btn rasp" onclick="openShp(${d})" style="margin-top:8px;padding:12px;font-size:16.5px">Открыть шпаргалку</button></div>`}
+function shCardHTML(d){return `<div class="shcard"><b>Рекомендация дня: ${SH[d-1].t}</b><span>Лежит у вас на полке «Мои рекомендации»</span><button class="dark-btn rasp" onclick="openShp(${d})" style="margin-top:8px;padding:12px;font-size:16.5px">Открыть рекомендацию</button></div>`}
 function openShp(d){S.shRead[d]=true;S.sh[d]=true;renderCal();openShpFrame(d)}
 function openShpFrame(d){
   const ov=$('#shpOv');$('#shpTitle').textContent=d+' · '+SH[d-1].t;
-  $('#shpFrame').src='shpargalki.html?one=1&v=12#'+SH[d-1].k;ov.classList.add('on');closeSheet();
+  $('#shpFrame').src='shpargalki.html?one=1&v=13#'+SH[d-1].k;ov.classList.add('on');closeSheet();
 }
 $('#shpBack').onclick=()=>{$('#shpOv').classList.remove('on');$('#shpFrame').src='about:blank'};
 function openShelf(){
   const rows=SH.map((x,i)=>{const d=i+1,got=!!S.shRead[d],avail=d<=S.day;
     return `<button class="shrow ${avail?'':'off'}" ${avail?`onclick="openShp(${d})"`:''}>${x.t}<span>${got?'открыта':avail?'забрать':'откроется '+dateOf(d)}</span></button>`}).join('');
-  openSheet(`<div class="sh-kicker"><i>★</i> Мои шпаргалки</div><h3>Полка шпаргалок</h3><p class="t">Новая шпаргалка в окошке каждый день. Пропущенные можно открыть в любой момент.</p>${rows}`)
+  openSheet(`<div class="sh-kicker"><i>★</i> Мои рекомендации</div><h3>Полка рекомендаций</h3><p class="t">Новая рекомендация в окошке каждый день. Пропущенные можно открыть в любой момент.</p>${rows}`)
 }
 function showPrize(){
   const it=S.prize,img=it.img?`<img src="assets/podarki/${it.img}" alt="" style="display:block;width:100%;max-width:200px;aspect-ratio:1;object-fit:cover;border-radius:20px;margin:6px auto 12px">`:'';
-  openSheet(`<div class="sh-kicker"><i>★</i> Колесо FABERLIC</div><h3>${it.t}</h3>${img}${it.disc?discHTML(it):`<p class="t">${it.x}</p>${contactHTML()}<p class="t" style="font-size:14px;opacity:.75">* Один человек получает один подбор.</p>`}<p class="t" style="margin-top:14px">А это ваша первая шпаргалка:</p>${shCardHTML(S.prizeDay)}<button class="dark-btn" id="toCal2" style="background:#f3e8ec;color:var(--navy)">К календарю</button>`,r=>{initContact(r);r.querySelector('#toCal2').onclick=()=>{closeSheet();renderCal();show('s-cal')}});
+  openSheet(`<div class="sh-kicker"><i>★</i> Колесо FABERLIC</div><h3>${it.t}</h3>${img}${it.disc?discHTML(it):`<p class="t">${it.x}</p>${contactHTML()}<p class="t" style="font-size:14px;opacity:.75">* Один человек получает один подбор.</p>`}<p class="t" style="margin-top:14px">А это ваша первая рекомендация:</p>${shCardHTML(S.prizeDay)}<button class="dark-btn" id="toCal2" style="background:#f3e8ec;color:var(--navy)">К календарю</button>`,r=>{initContact(r);r.querySelector('#toCal2').onclick=()=>{closeSheet();renderCal();show('s-cal')}});
 }
 function spin2(){
   if(S.spinning2||S.w2done)return;
@@ -983,21 +983,21 @@ $('#wheel2Btn').onclick=goWheel2;
 
 /* ---------- напоминание в 10:00 ---------- */
 const REM={
- 2:'Приветствую! Сегодня в окошке шпаргалка «Вечер для себя». Загляните в календарь.',
- 3:'Приветствую! Сегодня в окошке шпаргалка «Праздничный макияж». Загляните в календарь.',
- 4:'Приветствую! Сегодня в окошке шпаргалка «Расслабление до утра». Загляните в календарь.',
- 5:'Приветствую! Сегодня в окошке шпаргалка «Свежий взгляд». Загляните в календарь.',
- 6:'Приветствую! Сегодня в окошке шпаргалка «Перед Новым годом». Загляните в календарь.',
- 7:'Приветствую! Сегодня в окошке шпаргалка «Праздничный стол без тяжести». Загляните в календарь.',
- 8:'Приветствую! Сегодня в окошке шпаргалка «Красивые руки». Загляните в календарь.',
- 9:'Приветствую! Сегодня в окошке шпаргалка «Как сделать заботу о себе привычкой». Загляните в календарь.',
- 10:'Приветствую! Сегодня в окошке шпаргалка «Подарок себе на праздники». Загляните в календарь.'
+ 2:'Приветствую! Сегодня в окошке рекомендация «Вечер для себя». Загляните в календарь.',
+ 3:'Приветствую! Сегодня в окошке рекомендация «Праздничный макияж». Загляните в календарь.',
+ 4:'Приветствую! Сегодня в окошке рекомендация «Расслабление до утра». Загляните в календарь.',
+ 5:'Приветствую! Сегодня в окошке рекомендация «Свежий взгляд». Загляните в календарь.',
+ 6:'Приветствую! Сегодня в окошке рекомендация «Перед Новым годом». Загляните в календарь.',
+ 7:'Приветствую! Сегодня в окошке рекомендация «Праздничный стол без тяжести». Загляните в календарь.',
+ 8:'Приветствую! Сегодня в окошке рекомендация «Красивые руки». Загляните в календарь.',
+ 9:'Приветствую! Сегодня в окошке рекомендация «Как сделать заботу о себе привычкой». Загляните в календарь.',
+ 10:'Приветствую! Сегодня в окошке рекомендация «Подарок себе на праздники». Загляните в календарь.'
 };
 function remind(){
   const d=Math.max(S.day,2);
   openSheet(`<div class="sh-kicker"><i>•</i> Напоминание в 10:00</div><h3>Так оно придёт в Telegram</h3>
    <p class="t">${15+d} декабря. Одно сообщение в день. Если человек уже открыл окошко, второе не приходит. Если пропустил дни, бот напишет, сколько окошек его ждёт.</p>
-   <div class="tg"><div class="nm">Календарь заботы</div><div class="bub">${REM[d]}<br><br>В окошке вас ждёт шпаргалка дня.</div><div class="bt"><span>Открыть окошко</span><span>Не напоминать</span></div></div>
+   <div class="tg"><div class="nm">Календарь заботы</div><div class="bub">${REM[d]}<br><br>В окошке вас ждёт рекомендация дня.</div><div class="bt"><span>Открыть окошко</span><span>Не напоминать</span></div></div>
    <div class="note-demo">26 декабря придёт последнее сообщение: календарь закончился, а сертификат на массаж действует до 31 января.</div>`);
 }
 $('#dRemind').onclick=remind;
@@ -1012,7 +1012,7 @@ $('#readFull').onclick=()=>openSheet(`<div class="sh-kicker"><i>1</i> Согла
   <h4>Зачем</h4><p>Выдать скидку на массаж и подарки, напоминать об окошках, связаться с вами по консультации и по подарку за заказ.</p>
   <h4>Кому передаём</h4><p>Салону Oil Massage передаём только имя и код сертификата, чтобы применить скидку. Больше никому.</p>
   <h4>Кто обрабатывает</h4><p>ИП Устратова С. В.</p>
-  <h4>Подарки, шпаргалки и сообщения</h4><p>Вторая отметка разрешает присылать вам в Telegram подарки, шпаргалки по одной в день и информацию о продукции FABERLIC. Отписаться можно в любой момент командой /oil_stop в боте.</p>
+  <h4>Подарки, рекомендации и сообщения</h4><p>Вторая отметка разрешает присылать вам в Telegram подарки, рекомендации по одной в день и информацию о продукции FABERLIC. Отписаться можно в любой момент командой /oil_stop в боте.</p>
   <h4>Срок и отзыв</h4><p>Данные хранятся до 31 января 2027 или до отзыва согласия. Отозвать согласие можно командой /oil_delete в боте или написав нам.</p>
  </div>
  <div class="note-demo">Черновик текста. Перед запуском его проверит юрист.</div>

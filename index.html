@@ -343,7 +343,7 @@ textarea:focus{border-color:var(--raspberry)}
       <li>Примите согласие на обработку данных.</li>
       <li>Нажмите «Открыть подарок» и крутите колесо массажа.</li>
       <li>Сразу после этого один раз крутите колесо FABERLIC: выпадет подбор или скидка на продукт. Дальше каждый день окошко и шпаргалка.</li>
-      <li>За все 10 окошек гарантированный подарок на выбор: напишите Светлане.</li>
+      <li>За все 10 окошек бьюти-бокс для красоты: напишите Светлане.</li>
     </ol>
     <div class="demo">
       <b>Для вас, чтобы смотреть быстрее</b>
@@ -406,6 +406,7 @@ textarea:focus{border-color:var(--raspberry)}
       <div class="eyebrow">Подарок для вас</div>
       <h2 class="big">Календарь<br><em>заботы</em></h2>
       <p class="lead">Пока вы заботитесь обо всех, мы позаботимся о вас. Сначала скидка на массаж, а потом каждый день новый подарок.</p>
+      <p class="lead" style="margin-top:14px;font-weight:600">Если вы пройдёте все 10 дней, вы получите от Светланы бьюти-бокс для красоты.</p>
       <button class="btn" id="goWheel">Открыть подарок</button>
       <div class="small">Бесплатно · займёт минуту · для гостей салона</div>
     </section>
@@ -653,8 +654,8 @@ function renderCal(){
 function renderStreak(){
   const c=Object.keys(S.opened).length,segs=Array.from({length:10},(_,i)=>`<i class="${i<c?'on':''}"></i>`).join('');
   $('#streak').innerHTML=`<div class="row1"><span>Открыто окошек</span><b>${c} из 10</b></div><div class="segs">${segs}</div>`+
-    (c>=10?(S.gift?`<div class="hint">Вы написали Светлане. Она подарит вам гарантированный подарок и подскажет, как его получить.</div>`:`<button class="claim" id="claim">Забрать гарантированный подарок</button>`)
-    :`<div class="hint">Откройте все 10 окошек, и Светлана подарит вам гарантированный подарок на выбор.</div>`);
+    (c>=10?(S.gift?`<div class="hint">Вы написали Светлане. Она подарит вам бьюти-бокс и подскажет, как его получить.</div>`:`<button class="claim" id="claim">Забрать гарантированный подарок</button>`)
+    :`<div class="hint">Откройте все 10 окошек, и Светлана подарит вам бьюти-бокс для красоты.</div>`);
   const cl=$('#claim');if(cl)cl.onclick=claimGift;
   if(window.renderWheel3Btn)renderWheel3Btn();
   const sb=$('#shelfBtn');if(sb){const got=Object.keys(S.sh).length;sb.innerHTML=`<div><b>Мои шпаргалки</b><span>Новая каждый день. Забрано ${got} из 10.</span></div><em>открыть</em>`}
@@ -664,9 +665,8 @@ function renderStreak(){
 }
 const MAXL='https://max.ru/u/f9LHodD0cOJiMMhpGarq1JZlGRBVbKJrsSfLF8ajoun5FSAtoGqpHRxVgio';
 function claimGift(){
-  const had=S.phys;
-  openSheet(`<div class="sh-kicker"><i>10</i> Гарантированный подарок</div><h3>Вы прошли все 10 дней</h3><p class="t"><b>Благодарю вас за 10 дней заботы о себе.</b> Напишите мне, и я подарю вам подарок на выбор.</p>${had?'<p class="t">Подарок с колеса вы уже получили, поэтому вместе выберем консультацию или подбор.</p>':''}<a class="dark-btn gold" id="gtg" href="${TG}?text=${encodeURIComponent('Здравствуйте! Я прошла 10 дней календаря заботы и хочу забрать подарок.')}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Получить подарок в Telegram</a><a class="dark-btn" id="gmx" href="${MAXL}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Получить подарок в MAX</a>${giftNote}`,r=>{
-    const mark=()=>{S.gift='на выбор';renderCal();confetti(1)};
+  openSheet(`<div class="sh-kicker"><i>10</i> Подарок гарантирован</div><h3>Поздравляем, вы выиграли гарантированный подарок!</h3><p class="t">Вы прошли 10 дней заботы о себе, и мы хотим вас поблагодарить. Напишите Светлане, и она подарит вам бьюти-бокс.</p><p class="t"><b>Подарок гарантирован каждому, кто прошёл все 10 дней.</b></p><a class="dark-btn gold" id="gtg" href="${TG}?text=${encodeURIComponent('Здравствуйте! Я прошла 10 дней календаря заботы и хочу получить бьюти-бокс.')}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Написать Светлане в Telegram</a><a class="dark-btn" id="gmx" href="${MAXL}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Написать Светлане в MAX</a>`,r=>{
+    const mark=()=>{S.gift='бьюти-бокс';renderCal();confetti(1)};
     r.querySelector('#gtg').addEventListener('click',mark);r.querySelector('#gmx').addEventListener('click',mark);
   });
 }
@@ -893,7 +893,7 @@ function shCardHTML(d){return `<div class="shcard"><b>Шпаргалка дня:
 function openShp(d){S.shRead[d]=true;S.sh[d]=true;renderCal();openShpFrame(d)}
 function openShpFrame(d){
   const ov=$('#shpOv');$('#shpTitle').textContent=d+' · '+SH[d-1].t;
-  $('#shpFrame').src='shpargalki.html?one=1&v=3#'+SH[d-1].k;ov.classList.add('on');closeSheet();
+  $('#shpFrame').src='shpargalki.html?one=1&v=4#'+SH[d-1].k;ov.classList.add('on');closeSheet();
 }
 $('#shpBack').onclick=()=>{$('#shpOv').classList.remove('on');$('#shpFrame').src='about:blank'};
 function openShelf(){

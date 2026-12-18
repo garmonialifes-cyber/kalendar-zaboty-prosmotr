@@ -76,6 +76,7 @@ ol.steps li span{color:var(--muted);font-size:17px;display:block;margin-top:4px}
 .draft{margin:0;padding:12px 20px;font-size:14.5px;background:#fff3cf;color:#6a4b00;text-align:center;border-bottom:1px solid #f0dc9c}
 .nav{display:flex;gap:10px;padding:18px 20px 36px}
 .nav a{flex:1;text-align:center;text-decoration:none;font-weight:800;font-size:16px;padding:13px;border-radius:14px;background:rgba(255,255,255,.06);color:var(--cream);border:1px solid var(--line)}
+body.one .tabs,body.one .nav,body.one .draft{display:none}
 @media (min-width:560px){body{background:#06100a}}
 </style>
 </head>
@@ -663,6 +664,7 @@ ol.steps li span{color:var(--muted);font-size:17px;display:block;margin-top:4px}
     });
     window.scrollTo(0,0);
   }
+  if(/[?&]one=1/.test(location.search))document.body.classList.add('one');
   window.addEventListener('hashchange',show); show();
 })();
 </script>

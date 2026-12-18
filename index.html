@@ -278,6 +278,12 @@ textarea:focus{border-color:var(--raspberry)}
 .consent li{position:relative;padding:9px 12px 9px 34px;margin-bottom:6px;border-radius:12px;background:rgba(255,255,255,.07);font-size:13.5px;color:#fff}
 .consent li::before{content:"";position:absolute;left:13px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--gold)}
 
+#shpOv{position:absolute;inset:0;z-index:70;background:#0c1d14;display:none;flex-direction:column;border-radius:inherit;overflow:hidden}
+#shpOv.on{display:flex}
+#shpOv .bar{flex:none;display:flex;align-items:center;gap:12px;padding:46px 14px 10px;background:#0c1d14;border-bottom:1px solid rgba(243,201,105,.25)}
+#shpOv .bar button{flex:none;padding:9px 14px;border-radius:99px;font-weight:800;font-size:14px;color:#2b1c00;background:linear-gradient(180deg,#ffe29a,#F3C969)}
+#shpOv .bar b{font-size:13.5px;color:#e8efe4;line-height:1.3}
+#shpOv iframe{flex:1;width:100%;border:0;background:#0c1d14}
 .chk{display:flex;gap:12px;align-items:flex-start;text-align:left;margin:12px 4px 0;font-size:15px;line-height:1.4;color:#eef0e4;cursor:pointer;width:100%;max-width:310px}
 .chk input{appearance:none;-webkit-appearance:none;flex:none;width:26px;height:26px;border-radius:8px;border:2px solid rgba(243,201,105,.75);background:transparent;margin:0;display:grid;place-content:center;cursor:pointer}
 .chk input:checked{background:#E10054;border-color:#E10054}
@@ -468,6 +474,7 @@ textarea:focus{border-color:var(--raspberry)}
 
     <div id="backdrop"></div>
     <div id="sheet"><div class="grab"></div><button class="x" id="sheetX">×</button><div id="sheetBody"></div></div>
+    <div id="shpOv"><div class="bar"><button id="shpBack">← К календарю</button><b id="shpTitle"></b></div><iframe id="shpFrame" title="Шпаргалка"></iframe></div>
     <div id="toast"></div>
   </div>
 </div>
@@ -864,20 +871,14 @@ function wt(it){if(STOCK[it.k]!==undefined&&STOCK[it.k]<=0)return 0;
   const f=S.force2;if(f==='gift')return it.phys?1:0;if(f==='cons')return it.k==='cons'?1:0;return it.w}
 function pick2(){let ws=W2.map(wt);if(!ws.some(x=>x>0)){const f=S.force2;S.force2=0;ws=W2.map(wt);S.force2=f}const tot=ws.reduce((a,x)=>a+x,0)||1;let r=Math.random()*tot;for(let i=0;i<N2;i++){r-=ws[i];if(r<0)return i}return 0}
 /* шпаргалки */
-const SH=[
- {t:'Уход за кожей зимой',p:['Умывайтесь тёплой, не горячей водой.','Крем наносите за 20–30 минут до выхода на мороз.','Вечером добавьте питательный крем и дайте коже отдохнуть.']},
- {t:'Макияж за 5 минут',p:['Тон только там, где нужно: центр лица и под глазами.','Тушь и блеск для губ: два движения, и лицо свежее.','Пара штрихов румян возвращает цвет.']},
- {t:'Руки и губы в мороз',p:['Крем для рук носите с собой и наносите после каждого мытья.','На ночь нанесите на губы питательный бальзам.','На морозе носите перчатки.']},
- {t:'Вечерний ритуал',p:['Умойтесь, расслабьте плечи, медленно вдохните 5 раз.','Нанесите уход на лицо мягкими круговыми движениями.','За час до сна приглушите яркий свет.']},
- {t:'Праздничная кожа за 3 дня',p:['За 3 дня: мягкое очищение и увлажнение.','За 1 день: маска для лица под ваш тип кожи.','В день праздника: лёгкий тон и блеск для губ.']},
- {t:'Лицо после усталости',p:['Прохладные патчи на 10 минут освежают взгляд.','Стакан воды и 5 минут тишины.','Лёгкий массаж пальцами от центра лица к вискам.']},
- {t:'Мини-спа дома',p:['Тёплый душ и масло для тела.','Маска для лица и патчи на 10 минут.','Любимая музыка и никаких телефонов.']},
- {t:'Взгляд и ресницы',p:['Тушь наносите от корней к кончикам.','Достаточно одного тонкого слоя и расчёски для ресниц.','Не забывайте снимать тушь на ночь.']},
- {t:'Волосы зимой',p:['Маска для волос раз в неделю.','Расчёсывайте сухие волосы мягкой расчёской.','Шапку выбирайте из натуральных тканей.']},
- {t:'Привычки зимой',p:['Вода в течение дня.','Прогулка 20 минут при дневном свете.','Лёгкая растяжка перед сном. Если что-то беспокоит, обратитесь к врачу.']}
-];
+const SH=[{t:'Лицо и шея за 7 минут',k:'a'},{t:'Вечер для себя',k:'b'},{t:'Праздничный макияж',k:'c'},{t:'Расслабление до утра',k:'d'},{t:'Свежий взгляд',k:'e'},{t:'Перед Новым годом',k:'f'},{t:'Праздничный стол без тяжести',k:'g'},{t:'Красивые руки',k:'h'},{t:'Как сделать заботу о себе привычкой',k:'i'},{t:'Подарок себе на праздники',k:'j'}];
 function shCardHTML(d){return `<div class="shcard"><b>Шпаргалка дня: ${SH[d-1].t}</b><span>Лежит у вас на полке «Мои шпаргалки»</span><button class="dark-btn rasp" onclick="openShp(${d})" style="margin-top:8px;padding:12px;font-size:14.5px">Открыть шпаргалку</button></div>`}
-function openShp(d){S.shRead[d]=true;S.sh[d]=true;renderCal();openSheet(`<div class="sh-kicker"><i>${d}</i> Шпаргалка</div><h3>${SH[d-1].t}</h3><ul class="shtext" style="padding-left:18px;margin:6px 0 12px">${SH[d-1].p.map(x=>`<li>${x}</li>`).join('')}</ul><div class="note-demo">Тексты шпаргалок пока примерные. Перед запуском выверю их по каталогу и по твоим словам.</div><button class="dark-btn rasp" onclick="openShelf()">Все мои шпаргалки</button>`)}
+function openShp(d){S.shRead[d]=true;S.sh[d]=true;renderCal();openShpFrame(d)}
+function openShpFrame(d){
+  const ov=$('#shpOv');$('#shpTitle').textContent=d+' · '+SH[d-1].t;
+  $('#shpFrame').src='shpargalki.html?one=1&v=3#'+SH[d-1].k;ov.classList.add('on');closeSheet();
+}
+$('#shpBack').onclick=()=>{$('#shpOv').classList.remove('on');$('#shpFrame').src='about:blank'};
 function openShelf(){
   const rows=SH.map((x,i)=>{const d=i+1,got=!!S.shRead[d],avail=d<=S.day;
     return `<button class="shrow ${avail?'':'off'}" ${avail?`onclick="openShp(${d})"`:''}>${x.t}<span>${got?'открыта':avail?'забрать':'откроется '+dateOf(d)}</span></button>`}).join('');

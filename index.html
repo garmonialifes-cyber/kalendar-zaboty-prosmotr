@@ -636,7 +636,7 @@ function renderCal(){
   $('#myCert').style.display=S.pct?'inline-flex':'none';
   $('#dots').innerHTML=WIN.map((_,i)=>`<i class="${S.opened[i+1]?'on':(i+1===S.day?'now':'')}"></i>`).join('');
   const done=Object.keys(S.opened).length;
-  $('#calSub').textContent=S.day===1?'Окошко 1 открыто. Остальные откроются с '+dateOf(2):(S.day>=10&&done>=10?'Все окошки открыты. С наступающим!':`Сегодня ${dateOf(S.day)} · открыто ${done} из 10`);
+  $('#calSub').textContent=S.day===1?'Окошко 1 открыто. Остальные откроются с '+dateOf(2):(S.day>=10&&done>=10?'Все окошки открыты. Поздравляем!':`Сегодня ${dateOf(S.day)} · открыто ${done} из 10`);
   $('#grid').innerHTML=WIN.map((w,i)=>{
     const n=i+1,opened=!!S.opened[n],ready=n<=S.day&&!opened,locked=n>S.day;
     const left=n-S.day;

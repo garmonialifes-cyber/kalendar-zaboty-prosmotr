@@ -888,12 +888,12 @@ function wt(it){if(STOCK[it.k]!==undefined&&STOCK[it.k]<=0)return 0;
   const f=S.force2;if(f==='gift')return it.disc?1:0;if(f==='cons')return it.k==='cons'?1:0;return it.w}
 function pick2(){let ws=W2.map(wt);if(!ws.some(x=>x>0)){const f=S.force2;S.force2=0;ws=W2.map(wt);S.force2=f}const tot=ws.reduce((a,x)=>a+x,0)||1;let r=Math.random()*tot;for(let i=0;i<N2;i++){r-=ws[i];if(r<0)return i}return 0}
 /* шпаргалки */
-const SH=[{t:'Лицо и шея за 7 минут',k:'a'},{t:'Вечер для себя',k:'b'},{t:'Праздничный макияж',k:'c'},{t:'Расслабление до утра',k:'d'},{t:'Свежий взгляд',k:'e'},{t:'Перед Новым годом',k:'f'},{t:'Праздничный стол без тяжести',k:'g'},{t:'Красивые руки',k:'h'},{t:'Как сделать заботу о себе привычкой',k:'i'},{t:'Подарок себе на праздники',k:'j'}];
+const SH=[{t:'Лицо и шея за 7 минут',k:'a'},{t:'Вечер для себя',k:'b'},{t:'Праздничный макияж',k:'c'},{t:'Расслабление до утра',k:'d'},{t:'Свежий взгляд',k:'e'},{t:'Перед важным событием',k:'f'},{t:'Праздничный стол без тяжести',k:'g'},{t:'Красивые руки',k:'h'},{t:'Как сделать заботу о себе привычкой',k:'i'},{t:'Подарок себе на праздники',k:'j'}];
 function shCardHTML(d){return `<div class="shcard"><b>Шпаргалка дня: ${SH[d-1].t}</b><span>Лежит у вас на полке «Мои шпаргалки»</span><button class="dark-btn rasp" onclick="openShp(${d})" style="margin-top:8px;padding:12px;font-size:16.5px">Открыть шпаргалку</button></div>`}
 function openShp(d){S.shRead[d]=true;S.sh[d]=true;renderCal();openShpFrame(d)}
 function openShpFrame(d){
   const ov=$('#shpOv');$('#shpTitle').textContent=d+' · '+SH[d-1].t;
-  $('#shpFrame').src='shpargalki.html?one=1&v=11#'+SH[d-1].k;ov.classList.add('on');closeSheet();
+  $('#shpFrame').src='shpargalki.html?one=1&v=12#'+SH[d-1].k;ov.classList.add('on');closeSheet();
 }
 $('#shpBack').onclick=()=>{$('#shpOv').classList.remove('on');$('#shpFrame').src='about:blank'};
 function openShelf(){

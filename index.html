@@ -893,7 +893,7 @@ function shCardHTML(d){return `<div class="shcard"><b>Шпаргалка дня:
 function openShp(d){S.shRead[d]=true;S.sh[d]=true;renderCal();openShpFrame(d)}
 function openShpFrame(d){
   const ov=$('#shpOv');$('#shpTitle').textContent=d+' · '+SH[d-1].t;
-  $('#shpFrame').src='shpargalki.html?one=1&v=9#'+SH[d-1].k;ov.classList.add('on');closeSheet();
+  $('#shpFrame').src='shpargalki.html?one=1&v=10#'+SH[d-1].k;ov.classList.add('on');closeSheet();
 }
 $('#shpBack').onclick=()=>{$('#shpOv').classList.remove('on');$('#shpFrame').src='about:blank'};
 function openShelf(){

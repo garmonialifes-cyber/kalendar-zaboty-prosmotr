@@ -334,7 +334,7 @@ textarea:focus{border-color:var(--raspberry)}
     <ol>
       <li>Примите согласие на обработку данных.</li>
       <li>Нажмите «Открыть подарок» и крутите колесо массажа.</li>
-      <li>Сразу после этого один раз крутите колесо FABERLIC: выпадет подбор или подарок. Дальше каждый день окошко и шпаргалка.</li>
+      <li>Сразу после этого один раз крутите колесо FABERLIC: выпадет подбор или скидка на продукт. Дальше каждый день окошко и шпаргалка.</li>
       <li>За все 10 окошек гарантированный подарок на выбор: напишите Светлане.</li>
     </ol>
     <div class="demo">
@@ -349,7 +349,7 @@ textarea:focus{border-color:var(--raspberry)}
         <span style="font-size:12px;color:#c9c5df;align-self:center">Что выпадет:</span>
         <button data-force="5">5%</button><button data-force="15">15%</button><button data-force="30">30%</button><button data-force="0">как повезёт</button>
       </div>
-      <small style="margin-bottom:6px">Колесо FABERLIC: что выпадет</small><div class="row" style="margin-top:6px"><button data-f2="gift">подарок</button><button data-f2="cons">подбор</button><button data-f2="0">как повезёт</button></div><small>В боте у гостьи кнопок управления нет. Окошки открываются по одному в день. Оба колеса крутятся один раз. Дальше каждый день окошко и шпаргалка.</small>
+      <small style="margin-bottom:6px">Колесо FABERLIC: что выпадет</small><div class="row" style="margin-top:6px"><button data-f2="gift">скидка</button><button data-f2="cons">подбор</button><button data-f2="0">как повезёт</button></div><small>В боте у гостьи кнопок управления нет. Окошки открываются по одному в день. Оба колеса крутятся один раз. Дальше каждый день окошко и шпаргалка.</small>
     </div>
     <p style="margin-top:14px;font-size:12.5px;color:#9a96b8">Названия товаров, цены и имя мастера условные. В боте подставим реальные товары и цены из каталога FABERLIC.</p>
   </aside>
@@ -441,7 +441,7 @@ textarea:focus{border-color:var(--raspberry)}
       <div class="garland" id="g4"></div>
       <div class="brand"><svg class="bv"><use href="#vt"/></svg><b>OiL MASSAGE</b><i></i><span>× FABERLIC</span></div>
       <h2>Колесо FABERLIC</h2>
-      <p>Одна попытка на весь календарь: выпадет подбор или подарок. А шпаргалки ждут в окошках каждый день.</p>
+      <p>Одна попытка на весь календарь: выпадет подбор или скидка на продукт. А шпаргалки ждут в окошках каждый день.</p>
       <div class="wheel-wrap" id="wheelWrap2">
         <div class="rim"></div>
         <div class="bulbs" id="bulbs2"></div>
@@ -449,7 +449,7 @@ textarea:focus{border-color:var(--raspberry)}
         <svg class="pointer" id="pointer2" viewBox="0 0 44 54"><defs><linearGradient id="pg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5d9f"/><stop offset="1" stop-color="#b0003f"/></linearGradient></defs><path d="M22 52 C10 36 2 28 2 18 A20 20 0 0 1 42 18 C42 28 34 36 22 52Z" fill="url(#pg2)" stroke="#ffe29a" stroke-width="3"/><circle cx="22" cy="18" r="7" fill="#ffe9a9"/></svg>
         <button class="hub idle" id="spin2">КРУТИТЬ</button>
       </div>
-      <div class="legend"><span><i style="background:#E10054"></i>подбор</span><span><i style="background:#F3C969"></i>подарки</span></div>
+      <div class="legend"><span><i style="background:#E10054"></i>подбор</span><span><i style="background:#F3C969"></i>скидка на продукт</span></div>
       <div class="small" id="stockNote" style="margin-top:8px"></div>
       <button class="btn ghost" id="back2" style="margin-top:12px">К календарю</button>
       <div class="small" id="spinNote2">Консультации проводит Светлана лично</div>
@@ -833,17 +833,15 @@ const TG='https://t.me/svetlana_ustratova';
 const tgLink=`<a href="${TG}" target="_blank" rel="noopener" style="color:var(--raspberry);font-weight:800">@svetlana_ustratova</a>`;
 const giftNote='<p class="t" style="font-size:12px;opacity:.75;margin-top:10px">* Один человек получает один подарок.</p>';
 function giftHTML(it){return `<p class="t"><b>Это ваш подарок.</b> Просто так, за то, что вы заботитесь о себе.</p><p class="t">${it.n}</p><p class="t">Напишите Светлане в Telegram: ${tgLink}. Она передаст подарок лично, а место и время вы выберете вместе.</p><a class="dark-btn gold" href="${TG}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Написать Светлане в Telegram</a>${giftNote}`}
-const STOCK={maslo:5,tush:5},STOCK0={maslo:5,tush:5};
+const STOCK={},STOCK0={};
+function discHTML(it){return `<p class="t"><b>Ваша скидка: ${it.disc}% на продукт FABERLIC.</b> Напишите Светлане, и она подскажет, на какой продукт действует скидка и как её применить.</p><a class="dark-btn gold" href="${TG}?text=${encodeURIComponent('Здравствуйте! Мне выпала скидка '+it.disc+'% на продукт FABERLIC.')}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Написать в Telegram</a><a class="dark-btn" href="${MAXL}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Написать в MAX</a><div class="note-demo">Черновик: условия скидки (на какой продукт и сколько раз) ждут уточнения.</div>`}
 const W2=[
- {k:'cons',l:'Подбор\nкосметики',c:'#E10054',w:1.2,t:'Подбор декоративной косметики',x:'Светлана подберёт декоративную косметику под вас: цвет, тон и 3–5 вещей из каталога. Напишет вам в январе и договорится о времени. Формат: голосовое или текст на 10–15 минут.'},
- {k:'maslo',l:'Масло',c:'gold',w:1,phys:1,img:'maslo-gub-sq.jpg',t:'Блеск-масло для губ с гиалуроновой кислотой',n:'Ухаживает за губами и дарит им мягкий блеск. Подойдёт на каждый день и к праздничному образу.'},
+ {k:'cons',l:'Подбор\nдекоративной\nкосметики',c:'#E10054',w:1.2,t:'Подбор декоративной косметики',x:'Светлана подберёт декоративную косметику под вас: цвет, тон и 3–5 вещей из каталога. Напишет вам в январе и договорится о времени. Формат: голосовое или текст на 10–15 минут.'},
+ {k:'d20',l:'Скидка\n20%',c:'gold',w:2,disc:20,t:'Скидка 20% на продукт FABERLIC'},
  {k:'cons',l:'Подбор ухода\nза кожей',c:'#E10054',w:1.2,t:'Подбор ухода за кожей',x:'Светлана подберёт средства по уходу за лицом под ваш тип кожи и ваши вопросы. Напишет в январе и договорится о времени.'},
- {k:'mask',l:'Маска',c:'gold',w:2,phys:1,img:'maska-energiya-sq.jpg',t:'Тканевая маска для лица',v:[
-   {img:'maska-energiya-sq.jpg',t:'Тканевая маска «Энергия и сияние» I Love Winter',n:'Всего 15 минут, и кожа выглядит ровнее, гладче и ухоженнее. Маска тонизирует и возвращает сияние, а аромат горячего цитрусового чая создаёт праздничное настроение.'},
-   {img:'maska-retinol-sq.jpg',t:'Тканевая лифтинг-маска Retinol 24/7',n:'Плотно прилегает к коже, подчёркивает овал лица и делает контуры чётче. Содержит ретинол, поэтому не рекомендована при беременности и кормлении грудью.'}]},
- {k:'cons',l:'Подбор\nпродуктов для\nздоровья',c:'#E10054',w:1.2,t:'Подбор продуктов для здоровья',x:'Светлана подберёт продукты FABERLIC для здоровья: для вас или ваших близких. Напишет в январе и договорится о времени. Подбор не заменяет консультацию врача.'},
- {k:'tush',l:'Тушь',c:'gold',w:1,phys:1,img:'tush-sq.jpg',t:'Гиалуроновая объёмная тушь для ресниц',n:'Придаёт ресницам объём, а гиалуроновая кислота в формуле заботится о них. Взгляд становится выразительнее за пару движений.'},
- {k:'eyes',l:'Патчи\nдля глаз',c:'gold',w:2,phys:1,img:'patchi-glaza-sq.jpg',t:'Круговые гидрогелевые патчи для кожи вокруг глаз',n:'Мгновенно охлаждают и освежают кожу вокруг глаз, снижают отёчность и делают взгляд более открытым.'}
+ {k:'d40',l:'Скидка\n40%',c:'gold',w:1,disc:40,t:'Скидка 40% на продукт FABERLIC'},
+ {k:'cons',l:'Подбор\nтоваров для\nздоровья',c:'#E10054',w:1.2,t:'Подбор товаров для здоровья',x:'Светлана подберёт товары FABERLIC для здоровья: для вас или ваших близких. Напишет в январе и договорится о времени. Подбор не заменяет консультацию врача.'},
+ {k:'d50',l:'Скидка\n50%',c:'gold',w:.5,disc:50,t:'Скидка 50% на продукт FABERLIC'}
 ];
 const N2=W2.length,STEP2=360/N2;
 let rot2=0;
@@ -865,11 +863,12 @@ let rot2=0;
   let b='';for(let i=0;i<20;i++){const a=i*18*Math.PI/180,rx=161-6;b+=`<span style="left:${161+rx*Math.sin(a)-4}px;top:${161-rx*Math.cos(a)-4}px"></span>`}
   $('#bulbs2').innerHTML=b;
 })();
-function updateStock(){$('#stockNote').innerHTML=`Осталось подарков: масло ${STOCK.maslo} из ${STOCK0.maslo}, тушь ${STOCK.tush} из ${STOCK0.tush}. Маски и патчи для глаз без ограничений.`}
+function updateStock(){$('#stockNote').innerHTML=''}
+function _oldStock(){return `Осталось подарков: масло ${STOCK.maslo} из ${STOCK0.maslo}, тушь ${STOCK.tush} из ${STOCK0.tush}. Маски и патчи для глаз без ограничений.`}
 updateStock();
 function wt(it){if(STOCK[it.k]!==undefined&&STOCK[it.k]<=0)return 0;
   if(it.phys&&S.phys)return 0;if(it.k==='cons'&&S.cons)return 0;
-  const f=S.force2;if(f==='gift')return it.phys?1:0;if(f==='cons')return it.k==='cons'?1:0;return it.w}
+  const f=S.force2;if(f==='gift')return it.disc?1:0;if(f==='cons')return it.k==='cons'?1:0;return it.w}
 function pick2(){let ws=W2.map(wt);if(!ws.some(x=>x>0)){const f=S.force2;S.force2=0;ws=W2.map(wt);S.force2=f}const tot=ws.reduce((a,x)=>a+x,0)||1;let r=Math.random()*tot;for(let i=0;i<N2;i++){r-=ws[i];if(r<0)return i}return 0}
 /* шпаргалки */
 const SH=[{t:'Лицо и шея за 7 минут',k:'a'},{t:'Вечер для себя',k:'b'},{t:'Праздничный макияж',k:'c'},{t:'Расслабление до утра',k:'d'},{t:'Свежий взгляд',k:'e'},{t:'Перед Новым годом',k:'f'},{t:'Праздничный стол без тяжести',k:'g'},{t:'Красивые руки',k:'h'},{t:'Как сделать заботу о себе привычкой',k:'i'},{t:'Подарок себе на праздники',k:'j'}];
@@ -887,7 +886,7 @@ function openShelf(){
 }
 function showPrize(){
   const it=S.prize,img=it.img?`<img src="assets/podarki/${it.img}" alt="" style="display:block;width:100%;max-width:200px;aspect-ratio:1;object-fit:cover;border-radius:20px;margin:6px auto 12px">`:'';
-  openSheet(`<div class="sh-kicker"><i>★</i> Колесо FABERLIC</div><h3>${it.t}</h3>${img}${it.phys?giftHTML(it):`<p class="t">${it.x}</p><p class="t" style="font-size:12px;opacity:.75">* Один человек получает один подбор.</p>`}<p class="t" style="margin-top:14px">А это ваша первая шпаргалка:</p>${shCardHTML(S.prizeDay)}<button class="dark-btn" id="toCal2" style="background:#f3e8ec;color:var(--navy)">К календарю</button>`,r=>{r.querySelector('#toCal2').onclick=()=>{closeSheet();renderCal();show('s-cal')}});
+  openSheet(`<div class="sh-kicker"><i>★</i> Колесо FABERLIC</div><h3>${it.t}</h3>${img}${it.disc?discHTML(it):`<p class="t">${it.x}</p><p class="t" style="font-size:12px;opacity:.75">* Один человек получает один подбор.</p>`}<p class="t" style="margin-top:14px">А это ваша первая шпаргалка:</p>${shCardHTML(S.prizeDay)}<button class="dark-btn" id="toCal2" style="background:#f3e8ec;color:var(--navy)">К календарю</button>`,r=>{r.querySelector('#toCal2').onclick=()=>{closeSheet();renderCal();show('s-cal')}});
 }
 function spin2(){
   if(S.spinning2||S.w2done)return;

@@ -469,7 +469,7 @@ textarea:focus{border-color:var(--raspberry)}
       <div class="garland" id="g5"></div>
       <div class="brand"><svg class="bv"><use href="#vt"/></svg><b>OiL MASSAGE</b><i></i><span>× FABERLIC</span></div>
       <h2>Колесо HeadSpa</h2>
-      <p>Вы открыли 3 шпаргалки, и колесо ваше. Одна попытка: скидка на процедуру HeadSpa «Начало» в Oil Massage.</p>
+      <p>Наступил третий день, и колесо ваше. Одна попытка: скидка на процедуру HeadSpa «Начало» в Oil Massage.</p>
       <div class="wheel-wrap" id="wheelWrap3">
         <div class="rim"></div>
         <div class="bulbs" id="bulbs3"></div>
@@ -946,8 +946,8 @@ function readCount(){return Object.keys(S.shRead).length}
 function renderWheel3Btn(){
   const b=$('#wheel3Btn');if(!b)return;
   if(S.w3){b.className='wheel2';b.innerHTML=`<div><b>Моя скидка на HeadSpa</b><span>${S.w3}% на процедуру «Начало»</span></div><em>открыть</em>`}
-  else if(readCount()>=3){b.className='wheel2 hot';b.innerHTML='<div><b>Крутите колесо HeadSpa</b><span>Вы открыли 3 шпаргалки. Скидка 10, 15 или 20% на процедуру «Начало».</span></div><em>крутить</em>'}
-  else{b.className='wheel2 off';b.innerHTML=`<div><b>Колесо HeadSpa</b><span>Откроется, когда вы откроете 3 шпаргалки. Сейчас открыто ${readCount()} из 3.</span></div><em>скоро</em>`}
+  else if(S.day>=3){b.className='wheel2 hot';b.innerHTML='<div><b>Крутите колесо HeadSpa</b><span>Наступил третий день. Скидка 10, 15 или 20% на процедуру «Начало».</span></div><em>крутить</em>'}
+  else{b.className='wheel2 off';b.innerHTML=`<div><b>Колесо HeadSpa</b><span>Откроется в третий день адвент-календаря.</span></div><em>скоро</em>`}
 }
 function pick3(){const v=S.force3;if(!v)return Math.random()*N3|0;const ids=SECT3.map((x,i)=>x===v?i:-1).filter(i=>i>=0);return ids[Math.random()*ids.length|0]}
 function showHeadspa(){
@@ -972,7 +972,7 @@ $('#spin3').onclick=spin3;
 $('#back3').onclick=()=>{renderCal();show('s-cal')};
 $('#wheel3Btn').onclick=()=>{
   if(S.w3){showHeadspa();return}
-  if(readCount()<3){toast('Откройте ещё '+(3-readCount())+' шпаргалки, и колесо станет вашим');return}
+  if(S.day<3){toast('Колесо откроется в третий день адвент-календаря');return}
   $('#spinNote3').textContent='Одна попытка';$('#spin3').disabled=false;$('#spin3').classList.add('idle');show('s-wheel3');
 };
 function goWheel2(){
@@ -1021,7 +1021,7 @@ $('#readFull').onclick=()=>openSheet(`<div class="sh-kicker"><i>1</i> Согла
 /* ---------- кнопки ---------- */
 $('#goWheel').onclick=()=>show('s-wheel');
 $('#dReset').onclick=resetAll;
-$('#dHead').onclick=()=>{S.shRead=Object.assign({1:1,2:1,3:1},S.shRead);renderCal();$('#spinNote3').textContent='Одна попытка';$('#spin3').disabled=false;$('#spin3').classList.add('idle');show('s-wheel3')};
+$('#dHead').onclick=()=>{S.day=Math.max(S.day,3);S.shRead=Object.assign({1:1,2:1,3:1},S.shRead);renderCal();$('#spinNote3').textContent='Одна попытка';$('#spin3').disabled=false;$('#spin3').classList.add('idle');show('s-wheel3')};
 $('#dDay').onclick=()=>{if(!S.pct){toast('Сначала откройте подарок и покрутите колесо');return}S.day=Math.min(10,S.day+1);renderCal();show('s-cal');toast('Наступило '+(15+S.day)+' декабря. Откройте окошко дня.')};
 $$('[data-force]').forEach(b=>b.onclick=()=>{S.force=+b.dataset.force;$$('[data-force]').forEach(x=>x.classList.remove('acc'));b.classList.add('acc');toast(S.force?`Колесо остановится на ${S.force}%`:'Колесо крутится случайно: 5% — 60%, 15% — 30%, 30% — 10%')});
 renderCal();

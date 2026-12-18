@@ -837,8 +837,8 @@ const giftNote='<p class="t" style="font-size:12px;opacity:.75;margin-top:10px">
 function giftHTML(it){return `<p class="t"><b>Это ваш подарок.</b> Просто так, за то, что вы заботитесь о себе.</p><p class="t">${it.n}</p><p class="t">Напишите Светлане в Telegram: ${tgLink}. Она передаст подарок лично, а место и время вы выберете вместе.</p><a class="dark-btn gold" href="${TG}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Написать Светлане в Telegram</a>${giftNote}`}
 const STOCK={},STOCK0={};
 function contactHTML(){
-  if(S.phone)return `<div class="note-demo" style="background:#eef6ec;color:#3d5a3a;font-size:13.5px">Благодарю! Номер получен, Светлана свяжется с вами, и вы выберете время на консультацию.</div>`;
-  return `<div id="phBox"><p class="t"><b>Оставьте свой контакт</b>, чтобы Светлана с вами списалась и вы выбрали время на консультацию.</p>
+  if(S.phone)return `<div class="note-demo" style="background:#eef6ec;color:#3d5a3a;font-size:13.5px">Благодарю! Номер получен, Светлана свяжется с вами, и вы выберете время на консультацию. В любом случае вы получите от Светланы ещё и приятный подарок.</div>`;
+  return `<div id="phBox"><p class="t">Светлана свяжется с вами, и вы выберете время на консультацию. В любом случае вы получите от Светланы ещё и приятный подарок.</p><p class="t"><b>Оставьте свой контакт</b>, чтобы Светлана с вами списалась.</p>
    <input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ваш номер телефона" style="width:100%;box-sizing:border-box;padding:14px 16px;border-radius:14px;border:1.5px solid #d9cdd2;font-size:17px;margin-top:4px;background:#fff;color:#222">
    <button class="dark-btn rasp" id="phSend">Отправить</button>
    <p class="t" id="phErr" style="color:#b0003f;font-size:13px;margin:6px 0 0;display:none">Проверьте номер: нужно не меньше 10 цифр.</p>
